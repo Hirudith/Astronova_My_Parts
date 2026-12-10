@@ -1,0 +1,13 @@
+# Simulation output (rebuilt by the run scripts)
+build/
+sim/vectors/
+*.vvp
+*.vcd
+__pycache__/
+
+# Vivado output (rebuilt by the build script)
+vivado/
+.Xil/
+*.jou
+*.log
+*.str
