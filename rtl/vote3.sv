@@ -16,8 +16,7 @@ module vote3 #(
     input  logic [W-1:0] c,
     output logic [W-1:0] y
 );
-
-    // TODO (Hirudith): write the voter here, following SPEC.md section 4.
+    //implementation of the voter logic using bitwise operations |&
    assign y = (a & b) | (a & c) | (b & c) ;
 
 
