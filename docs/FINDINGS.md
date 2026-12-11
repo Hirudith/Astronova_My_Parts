@@ -12,7 +12,7 @@ Add an entry when something behaves differently from what was expected **and** i
 | 4 | Hold slack −0.502 ns on an input pin was not real | M3 | Resolved |
 | 5 | One-stage sum too slow for 125 MHz | Two stages at 100 MHz (F8, M7) | Resolved |
 | 6 | A reset throws away a result still in the pipeline | Spec timing text; T1 waits before resets | Resolved |
-| 7 | The report's flip-flop count is not the number of stored bits | M8; S1 open | To confirm |
+| 7 | The report's flip-flop count is not the number of stored bits | M8; S1 open | Checked 11 Dec; S1 to decide |
 
 ## 1. The team's TMR voter averages instead of voting
 
@@ -47,18 +47,31 @@ Add an entry when something behaves differently from what was expected **and** i
 
 ## 7. The report's flip-flop count is not the number of stored bits
 
-- **Seen (11 Dec):** the two-stage `fir8` stores 190 bits in the code (samples 112, half-sums 60, `y_out` 16, valid flags 2), but the 10.0 ns build reports 115 slice flip-flops.
-- **Likely why, to confirm:** (a) Vivado put half-sum bits into the DSP blocks' built-in flip-flops: the slowest paths of the 8.0 ns build start and end at DSP cells named `half_b_q0` and `half_b_q_reg`. (b) Every weight is a multiple of 512, so the lowest 9 bits of each half-sum are always 0 and are probably deleted (up to 18 bits).
-- **Why it matters:** an upset can hit a stored bit wherever it is, so fault counts use the bits in the code, never the report's number. A simulated flip in an always-0 bit can never change the output, so counting such flips would inflate the "masked" share.
-- **Changed:** M8 (count stored bits from the code); S1 open (should T4 skip always-0 bits?).
-- **To confirm:** right after a build, in the same Vivado Tcl Shell (drafted, not yet run):
+- **Seen (11 Dec):** the two-stage `fir8` stores 190 bits in the code, but the 10.0 ns build reports 115 slice flip-flops.
+- **Checked (11 Dec, commands below):** nothing was deleted. The slices are 75 bits short and the DSP blocks' built-in flip-flops hold 76, because one bit of `x5` has an extra copy in the slices:
+
+| Register | Bits in the code | In slices | Inside DSP blocks |
+|---|---|---|---|
+| `x1`, `x2`, `x6` | 48 | 48 | 0 |
+| `x3`, `x4` | 32 | 2 | 30, input flip-flops |
+| `x5` | 16 | 17 | 0 (one extra copy in slices) |
+| `x7` | 16 | 0 | 16, input flip-flops |
+| `half_a_q` | 30 | 30 | 0 |
+| `half_b_q` | 30 | 0 | 30, output flip-flops of `half_b_q_reg` (PREG=1) |
+| `valid_1`, `out_valid`, `y_out` | 18 | 18 | 0 |
+| **Total** | **190** | **115** | **76** |
+
+  DSP settings: `half_a_q0` AREG=2; `half_a_q0__0` AREG=2, CREG=1; `half_b_q0` AREG=2, CREG=1; `half_b_q_reg` AREG=1, PREG=1. Which DSP input register holds which sample is inferred from these settings and the missing slice bits.
+- **Also seen:** AREG=2 is a two-step queue inside a DSP, and CREG=1 stores the value added in from outside: Vivado moved flip-flops across the adders to shorten paths without changing any result. The DSP registers are wider than our numbers (A input 30 bits, C and P 48 bits), so the chip may hold more flip-flops than the 190 in the code, and simulation cannot flip those.
+- **Rejected:** "Vivado deletes the always-0 bits". All 30 bits of `half_a_q`, including the 9 that are always 0, are slice flip-flops.
+- **Why it matters:** fault counts use the 190 bits in the code, and the paper says where they are after the build. A flip in an always-0 bit adds at most 256 and never reaches bit 15 (the lowest bit of `y_out`), so it is always masked.
+- **Changed:** M8 (count stored bits from the code). S1 (flip the always-0 bits in T4?) is still to decide; recommended: include them, reported as their own group, because they exist in the hardware.
+- **To check again** after any build, in the same Vivado Tcl Shell:
 
 ```
 foreach c [get_cells -hier -filter {REF_NAME == DSP48E1}] { puts "$c: AREG=[get_property AREG $c] BREG=[get_property BREG $c] CREG=[get_property CREG $c] MREG=[get_property MREG $c] PREG=[get_property PREG $c]" }
 foreach n {x1 x2 x3 x4 x5 x6 x7 half_a_q half_b_q valid_1 y_out out_valid} { puts "$n: [llength [get_cells -hier -filter "REF_NAME == FDRE && NAME =~ ${n}_reg*"]] slice flip-flops" }
 ```
-
-Record here, for each register, how many bits are in slices, in DSP blocks, or removed; then decide S1.
 
 ---
 

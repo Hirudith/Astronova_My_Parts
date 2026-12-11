@@ -87,7 +87,7 @@ ZYBO chip (`xc7z010clg400-1`), 10.0 ns clock target (100 MHz, decision F8), buil
 | Measure | Value |
 |---|---|
 | LUTs | 93 |
-| Flip-flops in slices | 115 (the code stores 190 bits; the rest are inside DSP blocks or removed: see [`docs/FINDINGS.md`](docs/FINDINGS.md), finding 7) |
+| Flip-flops in slices | 115 (the code stores 190 bits; the other 76 are inside the DSP blocks: see [`docs/FINDINGS.md`](docs/FINDINGS.md), finding 7) |
 | DSPs | 4 (for 8 multiplications) |
 | Block RAM | 0 |
 | Setup slack at 10.0 ns | +1.002 ns: met |
