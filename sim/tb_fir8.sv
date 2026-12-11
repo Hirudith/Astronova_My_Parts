@@ -9,10 +9,16 @@
 //
 // What is checked, from the interface in SPEC.md section 3:
 //   - after a reset, out_valid is 0;
-//   - one cycle after a sample is taken, out_valid is 1 and y_out is correct;
-//   - in every idle cycle, out_valid is 0.
+//   - LATENCY edges after a sample is taken (counting the edge that takes it),
+//     out_valid is 1 and y_out is correct;
+//   - after every other edge, out_valid is 0.
+// Every edge is checked against what the model says should be due at that edge,
+// so a result that comes one edge early or late is an error too.
 
 module tb_fir8;
+
+    // Edges from a sample being taken to its result (SPEC.md section 3, decision F6).
+    localparam int LATENCY = 2;
 
     logic               clk      = 1'b0;
     logic               rst      = 1'b1;
@@ -40,18 +46,51 @@ module tb_fir8;
     endtask
 
     int fd, n_fields, vec_rst, vec_x, vec_y;
-    int samples = 0, errors = 0, gaps, seed = 20261209;
+    int samples = 0, outputs = 0, errors = 0, gaps, seed = 20261209;
     string path;
-    logic signed [15:0] expected;
+
+    // What should come out, edge by edge: entry 0 is for the newest edge,
+    // entry LATENCY-1 is the one that is due now.
+    logic               due_valid [0:LATENCY-1];
+    logic signed [15:0] due_y     [0:LATENCY-1];
 
     task automatic report_error(input string what);
         errors++;
         if (errors <= 10)
-            $display("  ERROR at sample %0d: %s (x = %0d, expected y = %0d, got y = %0d, out_valid = %b)",
-                     samples, what, x_in, expected, y_out, out_valid);
+            $display("  ERROR after sample %0d: %s (expected y = %0d, got y = %0d, out_valid = %b)",
+                     samples, what, due_y[LATENCY-1], y_out, out_valid);
+    endtask
+
+    // One clock edge with the inputs already set: record what this edge should
+    // produce LATENCY edges from now, then check what is due now.
+    task automatic step(input logic taken, input logic signed [15:0] y_expected);
+        tick;
+        for (int i = LATENCY-1; i > 0; i--) begin
+            due_valid[i] = due_valid[i-1];
+            due_y[i]     = due_y[i-1];
+        end
+        due_valid[0] = taken;
+        due_y[0]     = y_expected;
+
+        if (out_valid !== due_valid[LATENCY-1])
+            report_error(due_valid[LATENCY-1] ? "out_valid not 1 when a result is due"
+                                              : "out_valid not 0 when no result is due");
+        else if (due_valid[LATENCY-1]) begin
+            outputs++;
+            if (y_out !== due_y[LATENCY-1]) report_error("wrong y_out");
+        end
+    endtask
+
+    // A reset empties the pipeline, so nothing is due after it.
+    task automatic clear_due;
+        for (int i = 0; i < LATENCY; i++) begin
+            due_valid[i] = 1'b0;
+            due_y[i]     = '0;
+        end
     endtask
 
     initial begin
+        clear_due();
         if (!$value$plusargs("VECTORS=%s", path))
             path = "sim/vectors/fir_vectors.txt";
         fd = $fopen(path, "r");
@@ -63,44 +102,45 @@ module tb_fir8;
         while (!$feof(fd)) begin
             n_fields = $fscanf(fd, "%d %h %h\n", vec_rst, vec_x, vec_y);
             if (n_fields == 3) begin
-                expected = vec_y[15:0];
 
                 if (vec_rst == 1) begin              // reset: two cycles, no samples
                     in_valid = 1'b0;
+                    // First let any result still in the pipeline come out and be
+                    // checked; a reset would throw it away.
+                    for (int i = 1; i < LATENCY; i++) step(1'b0, '0);
                     rst = 1'b1;
                     tick;
                     tick;
                     rst = 1'b0;
+                    clear_due();
                     if (out_valid !== 1'b0) report_error("out_valid not 0 after reset");
                 end
 
                 gaps = {$random(seed)} % 3;          // 0, 1 or 2 idle cycles
                 for (int g = 0; g < gaps; g++) begin
                     in_valid = 1'b0;
-                    tick;
-                    if (out_valid !== 1'b0) report_error("out_valid not 0 in an idle cycle");
+                    step(1'b0, '0);
                 end
 
                 x_in = vec_x[15:0];                  // present the sample...
                 in_valid = 1'b1;
-                tick;                              // ...it is taken at this edge
-                if (out_valid !== 1'b1) report_error("out_valid not 1 after a sample");
-                if (y_out !== expected) report_error("wrong y_out");
+                step(1'b1, vec_y[15:0]);             // ...it is taken at this edge
                 samples++;
             end
         end
         $fclose(fd);
 
-        in_valid = 1'b0;
-        tick;
-        if (out_valid !== 1'b0) report_error("out_valid not 0 after the last sample");
+        in_valid = 1'b0;                             // let the last results come out
+        for (int i = 0; i < LATENCY; i++) step(1'b0, '0);
 
         if (samples == 0)
             $display("T1 FAIL: no vectors were read from %s", path);
-        else if (errors == 0)
-            $display("T1 PASS: all %0d outputs match the Python model.", samples);
+        else if (errors == 0 && outputs == samples)
+            $display("T1 PASS: all %0d outputs match the Python model (delay %0d cycles).",
+                     outputs, LATENCY);
         else
-            $display("T1 FAIL: %0d errors in %0d samples (first 10 shown above).", errors, samples);
+            $display("T1 FAIL: %0d errors; %0d of %0d results checked (first 10 errors shown above).",
+                     errors, outputs, samples);
         $finish;
     end
 

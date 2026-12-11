@@ -9,6 +9,7 @@ A static TMR (triple modular redundancy) FIR filter for Astronova, the team's re
 | [`docs/SPEC.md`](docs/SPEC.md) | What each circuit must do, and how it is tested | Before changing a circuit's behaviour |
 | [`docs/DECISIONS.md`](docs/DECISIONS.md) | Every design choice and why, one row each | When a choice is made or changed |
 | [`docs/LOG.md`](docs/LOG.md) | What was done each day, and the result | At the end of each working day |
+| [`docs/FINDINGS.md`](docs/FINDINGS.md) | Surprises met along the way, each with the decision or test it changed | When something behaves unexpectedly and changes a decision, a test or a reported number |
 | [`results/`](results/) | Numbers and reports from Vivado | Written by the scripts, never by hand |
 
 ## Who wrote what
@@ -56,7 +57,7 @@ set argv [list fir8]
 source scripts/vivado_ooc.tcl
 ```
 
-It takes a few minutes and ends with a short summary. The rules it follows are in `docs/SPEC.md`, section 7. It writes:
+The clock is 10.0 ns (100 MHz) unless you give another period, for example `set argv [list fir8 10.0 xc7a100tcsg324-1]` for the Nexys A7's chip. It takes a few minutes and ends with a short summary. The rules it follows are in `docs/SPEC.md`, section 7. It writes:
 
 - `results/vivado/hw_summary.csv`: one row per design (LUTs, flip-flops, DSPs, block RAM, slack, fastest clock, power estimate, latency). This is the file to share.
 - `results/vivado/fir8/`: the utilization, timing, critical-path and power reports, kept as evidence.
@@ -71,29 +72,28 @@ python3 scripts/overhead.py
 
 | Stage | Test | Status |
 |---|---|---|
-| Spec v0.4 (SystemVerilog) | | Draft, to confirm |
-| `fir8` | T1 | Passes (11 Dec): 2544 of 2544 outputs match |
+| Spec v0.7 (SystemVerilog) | | Draft, to confirm |
+| `fir8` | T1 | Passes (11 Dec): two-stage version (F6, option B), 2544 of 2544 outputs match, 2-cycle delay |
 | `vote3` | T2 | Test ready (`bash sim/run_vote3.sh`); circuit to write |
 | `fir8_tmr` | T3 to T5 | Not started |
-| Vivado size and timing | T6 | `fir8` built 11 Dec (see Results); `fir8_tmr` to come |
+| Vivado size and timing | T6 | `fir8` built 11 Dec at 10.0 ns, timing met (see Results); `fir8_tmr` to come |
 
 ## Results so far
 
-### `fir8` in Vivado, 11 December 2026
+### `fir8` (two stages) in Vivado, 11 December 2026
 
-ZYBO chip (`xc7z010clg400-1`), 8.0 ns clock target (125 MHz), built on its own without board pins, Vivado 2026.2. All numbers: [`results/vivado/hw_summary.csv`](results/vivado/hw_summary.csv); full reports: [`results/vivado/fir8/`](results/vivado/fir8/).
+ZYBO chip (`xc7z010clg400-1`), 10.0 ns clock target (100 MHz, decision F8), built on its own without board pins, Vivado 2026.2. All numbers: [`results/vivado/hw_summary.csv`](results/vivado/hw_summary.csv); full reports: [`results/vivado/fir8/`](results/vivado/fir8/).
 
 | Measure | Value |
 |---|---|
-| LUTs | 53 |
-| Flip-flops | 129 (7 stored samples × 16 bits, 16 for `y_out`, 1 for `out_valid`) |
+| LUTs | 93 |
+| Flip-flops in slices | 115 (the code stores 190 bits; the rest are inside DSP blocks or removed: see [`docs/FINDINGS.md`](docs/FINDINGS.md), finding 7) |
 | DSPs | 4 (for 8 multiplications) |
 | Block RAM | 0 |
-| Setup slack at 8.0 ns | −6.100 ns: the longest path takes 14.1 ns, so 125 MHz is not met |
-| Hold slack (inside the block) | +0.166 ns: met |
-| Fastest clock this build allows | about 70.9 MHz |
-| Longest path | `x7` → `y_out[15]`: 4 DSPs and 12 carry blocks in a row (18 logic levels) |
-| Power (Vivado estimate) | 0.097 W total, 0.008 W dynamic |
-| Latency | 1 clock cycle (T1) |
+| Setup slack at 10.0 ns | +1.002 ns: met |
+| Hold slack (inside the block) | +0.062 ns: met |
+| Fastest clock this build allows | about 111.1 MHz |
+| Power (Vivado estimate) | 0.095 W total, 0.006 W dynamic |
+| Latency | 2 clock cycles, one result per cycle (T1) |
 
-Open after this run: 125 MHz is not met, so the clock speed must be decided (decision F6 in [`docs/DECISIONS.md`](docs/DECISIONS.md)).
+Earlier builds, kept in `hw_summary.csv` and the log: one stage at 8.0 ns (slack −6.100 ns, about 71 MHz) and two stages at 8.0 ns (slack −0.871 ns, about 113 MHz). Why 10.0 ns was chosen: decision F8 in [`docs/DECISIONS.md`](docs/DECISIONS.md).

@@ -32,9 +32,13 @@ add_files -norecurse [lsort [glob -directory [file join $root rtl] *.sv]]
 add_files -fileset sim_1 -norecurse $tb
 set_property top "tb_${test}" [get_filesets sim_1]
 set_property -name {xsim.simulate.runtime} -value {all} -objects [get_filesets sim_1]
-if {[file exists $vectors]} {
+set trial [file join $root sim vectors fir_trial.txt]
+set plusargs {}
+if {[file exists $vectors]} { lappend plusargs "-testplusarg VECTORS=$vectors" }
+if {[file exists $trial]}   { lappend plusargs "-testplusarg TRIAL=$trial" }
+if {[llength $plusargs]} {
     set_property -name {xsim.simulate.xsim.more_options} \
-                 -value "-testplusarg VECTORS=$vectors" -objects [get_filesets sim_1]
+                 -value [join $plusargs " "] -objects [get_filesets sim_1]
 }
 
 launch_simulation

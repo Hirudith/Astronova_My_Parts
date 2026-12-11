@@ -1,6 +1,6 @@
 # Static TMR FIR filter: design specification
 
-Version 0.5, 11 December 2026. Drafted with Claude; to be confirmed by Hirudith. It says what the circuits must do and how they are tested; why each choice was made is in [`DECISIONS.md`](DECISIONS.md). Note every change in section 10.
+Version 0.7, 11 December 2026. Drafted with Claude; to be confirmed by Hirudith. It says what the circuits must do and how they are tested; why each choice was made is in [`DECISIONS.md`](DECISIONS.md). Note every change in section 10.
 
 ## 1. Purpose
 
@@ -41,12 +41,12 @@ y[n] = floor( (h[0]·x[n] + h[1]·x[n−1] + … + h[7]·x[n−7]) / 2^15 )
 | `rst` | in | 1 | Reset, synchronous and active high: at a rising edge with `rst` = 1, the 7 stored samples become 0 and `out_valid` becomes 0. |
 | `in_valid` | in | 1 | 1 = `x_in` holds a new sample, taken at this rising edge. |
 | `x_in` | in | 16, signed | Input sample. |
-| `out_valid` | out | 1 | 1 in the cycle after a sample was taken, otherwise 0. |
+| `out_valid` | out | 1 | 1 while `y_out` holds a new result (see Timing), otherwise 0. |
 | `y_out` | out | 16, signed | The result for that sample. |
 
 ### Timing
 
-A sample taken at rising edge t has its result on `y_out` right after edge t, and `out_valid` is 1 until edge t+1. The delay (latency) is one clock cycle, the same as the team's filter. When `in_valid` is 0 at an edge, nothing is stored and `out_valid` becomes 0.
+The filter works in two stages (decision F8). At the rising edge t where a sample is taken, two half-sums (the newest four products and the oldest four) are stored. At edge t+1 their total goes to `y_out`. So the result is on `y_out` right after edge t+1, and `out_valid` is 1 from edge t+1 until edge t+2. The delay (latency) is two clock cycles, one more than the team's filter, and a new sample can still be taken at every edge. When `in_valid` is 0 at an edge, no new sample is stored, and `out_valid` is 0 after the next edge. A reset empties the pipeline: a result still inside it is lost.
 
 ### Decisions
 
@@ -96,11 +96,11 @@ Testbenches for T2 to T5 are added after T1 passes.
 
 ### How size, timing and power are measured (T6)
 
-The measurement rules are decisions M1 to M6 in [`DECISIONS.md`](DECISIONS.md). Run with `scripts/vivado_ooc.tcl` (one design at a time), then `python3 scripts/overhead.py` for the table. Each run adds or replaces that design's row in `results/vivado/hw_summary.csv`.
+The measurement rules are decisions M1 and M3 to M8 in [`DECISIONS.md`](DECISIONS.md) (M7 replaced M2). Stored bits are counted from the code (M8; [`FINDINGS.md`](FINDINGS.md), finding 7). Run with `scripts/vivado_ooc.tcl` (one design at a time), then `python3 scripts/overhead.py` for the table. Each run adds or replaces that design's row in `results/vivado/hw_summary.csv`.
 
 ## 8. Board plan for the ZYBO (when Vivado is ready)
 
-- Clock: 125 MHz on pin L16.
+- Clock: the board's 125 MHz oscillator on pin L16. The design runs at 100 MHz (decision F8), so the board build needs a clock block (MMCM) that makes 100 MHz from it.
 - A built-in self-test: test samples stored on the chip go into the filter, and each output is compared with the expected value stored next to it. The LEDs show a heartbeat, PASS, FAIL and lane disagreement. The first build reports through LEDs, because the ZYBO's USB serial port is wired to the processor side of the chip, not to the FPGA logic.
 - Pins, from the ZYBO reference manual: switches SW0 to SW3 on G15, P15, W13, T16; buttons BTN0 to BTN3 on R18, P16, V16, Y16; LEDs LD0 to LD3 on M14, M15, G14, D18.
 
@@ -123,3 +123,5 @@ Write your answers in your journal first, then bring the result into this spec.
 | 0.3 | 10 Dec 2026 | F3 changed from Verilog-2001 to SystemVerilog at Hirudith's request; files renamed to `.sv`; simulator notes added (drafted with Claude). |
 | 0.4 | 11 Dec 2026 | M3: hold checked between internal flip-flops only, after the first `fir8` build (drafted with Claude). |
 | 0.5 | 11 Dec 2026 | Decisions F1 to F7 and rules M1 to M6 moved to `DECISIONS.md`, so each is written in one place (drafted with Claude). |
+| 0.6 | 11 Dec 2026 | `fir8` in two stages (F6, option B): timing section and `out_valid` row changed to a 2-cycle delay; T1 checks every edge against the expected delay (drafted with Claude). |
+| 0.7 | 11 Dec 2026 | Clock 10.0 ns (100 MHz) for every design (decisions F8, M7); ZYBO board build needs a clock block; stored bits counted from the code (M8; `FINDINGS.md`, finding 7) (drafted with Claude). |

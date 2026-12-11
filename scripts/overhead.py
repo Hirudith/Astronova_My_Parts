@@ -10,12 +10,15 @@ unprotected one (fir8), using
 
 When the unprotected count is 0 (for example block RAM), a percentage has no
 meaning, so the absolute difference is given instead, as the sheet asks.
-Only designs built for the same part and clock as fir8 are compared.
+Only designs built for the same part and clock as fir8 are compared. The clock is
+10.0 ns (decision M7) unless another period is given, for example
+python3 scripts/overhead.py 8.0
 
 Run from the repository root:  python3 scripts/overhead.py
 Writes results/vivado/comparison.csv and prints the same table.
 """
 import csv
+import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -23,6 +26,7 @@ SUMMARY = REPO / "results" / "vivado" / "hw_summary.csv"
 OUT = REPO / "results" / "vivado" / "comparison.csv"
 
 BASELINE = "fir8"
+PERIOD = sys.argv[1] if len(sys.argv) > 1 else "10.0"   # clock period to compare (decision M7)
 ORDER = ["fir8", "fir8_tmr", "fir8_switchable"]          # column order when present
 ROWS = [  # (label, column in hw_summary.csv, compute overhead?)
     ("LUTs", "luts", True),
@@ -58,9 +62,10 @@ def main():
     if not SUMMARY.exists():
         raise SystemExit("No results/vivado/hw_summary.csv yet: run scripts/vivado_ooc.tcl first.")
     rows = list(csv.DictReader(SUMMARY.open(newline="")))
-    base = next((r for r in rows if r["design"] == BASELINE), None)
+    base = next((r for r in rows
+                 if r["design"] == BASELINE and r["clock_period_ns"] == PERIOD), None)
     if base is None:
-        raise SystemExit("fir8 is not in hw_summary.csv yet: build it first.")
+        raise SystemExit(f"fir8 at {PERIOD} ns is not in hw_summary.csv yet: build it first.")
 
     same = [r for r in rows
             if r["part"] == base["part"] and r["clock_period_ns"] == base["clock_period_ns"]]

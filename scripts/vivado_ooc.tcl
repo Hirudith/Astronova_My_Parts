@@ -5,8 +5,8 @@
 #     cd C:/Users/hirud/OneDrive/Desktop/Astronova/github_my_parts/Astronova_My_Parts
 #     set argv [list fir8]
 #     source scripts/vivado_ooc.tcl
-# Optional extra arguments: clock period in ns (default 8.0, the ZYBO's 125 MHz)
-# and part (default xc7z010clg400-1, the ZYBO's chip), e.g. [list fir8 10.0].
+# Optional extra arguments: clock period in ns (default 10.0, 100 MHz: decisions F8, M7)
+# and part (default xc7z010clg400-1, the ZYBO's chip), e.g. [list fir8 10.0 xc7a100tcsg324-1].
 #
 # "Out of context" means the design is built as a block, without board pins.
 # Zero input and output delays treat every input as coming from a flip-flop just
@@ -19,12 +19,12 @@
 
 if {![info exists argv]} { set argv {} }
 set top    [expr {[llength $argv] > 0 ? [lindex $argv 0] : "fir8"}]
-set period [expr {[llength $argv] > 1 ? [lindex $argv 1] : "8.0"}]
+set period [expr {[llength $argv] > 1 ? [lindex $argv 1] : "10.0"}]
 set part   [expr {[llength $argv] > 2 ? [lindex $argv 2] : "xc7z010clg400-1"}]
 
 # Facts from the spec, checked in simulation (T1, T3): clock cycles from a sample
 # being taken to its result, and results per clock cycle.
-array set latency_cycles    {fir8 1 fir8_tmr 1}
+array set latency_cycles    {fir8 2 fir8_tmr 2}
 array set outputs_per_cycle {fir8 1 fir8_tmr 1}
 
 set root    [file normalize [file join [file dirname [info script]] ..]]

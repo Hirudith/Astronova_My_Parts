@@ -8,7 +8,7 @@ What was done on Hirudith's part, newest first. One entry per working day, five 
 - First Vivado build on the ZYBO chip at 8.0 ns: 53 LUTs, 129 flip-flops, 4 DSPs, 0 block RAM; setup slack −6.1 ns (longest path 14.1 ns, about 71 MHz); hold +0.166 ns; power estimate 0.097 W. Numbers in `results/vivado/hw_summary.csv`.
 - Script fixed to check hold inside the block only (M3); first run's −0.502 ns was an input-pin artifact.
 - Documents reorganised: decisions in `docs/DECISIONS.md`, this log, spec v0.5.
-- Next: decide F6 (clock) and F7; send the CSV to Rivija; write `vote3` (T2); then `fir8_tmr`.
+- Clock decided (F8, M7): two stages at 10.0 ns (100 MHz, the Nexys A7's clock). T1 passes with a 2-cycle delay, 2,544 of 2,544. Vivado at 10.0 ns: timing met, slack +1.002 ns (about 111 MHz), 93 LUTs, 115 slice flip-flops for 190 stored bits (rest in DSPs or removed: `docs/FINDINGS.md`, finding 7). Surprises now collected in `docs/FINDINGS.md`. Next: confirm where the stored bits went; Nexys A7 chip build; F7, S1; CSV to Rivija; `vote3` (T2); `fir8_tmr`.
 
 ## 10 Dec 2026
 

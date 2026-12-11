@@ -8,7 +8,8 @@ The model is written from the formula, not from the Verilog:
 
 Running this file:
   1. checks the model against cases worked out by hand,
-  2. writes sim/vectors/fir_vectors.txt for the testbench.
+  2. writes sim/vectors/fir_vectors.txt for the testbenches (T1, T3),
+  3. writes sim/vectors/fir_trial.txt, a short stream for the fault trials (T4, T5).
 
 Vector file format, one input sample per line:
     <rst> <x> <y>
@@ -33,6 +34,8 @@ SEED = 20261209                     # fixed, so the random vectors are the same 
 
 REPO = Path(__file__).resolve().parent.parent
 VECTOR_FILE = REPO / "sim" / "vectors" / "fir_vectors.txt"
+TRIAL_FILE = REPO / "sim" / "vectors" / "fir_trial.txt"   # short stream for fault trials (T4, T5)
+TRIAL_SAMPLES = 24
 
 
 class Fir8Model:
@@ -115,7 +118,7 @@ def build_vectors():
     return vectors
 
 
-def write_vectors(vectors):
+def write_vectors(vectors, path=VECTOR_FILE):
     model = Fir8Model()
     lines = []
     for rst, x in vectors:
@@ -123,9 +126,15 @@ def write_vectors(vectors):
             model.reset()
         y = model.step(x)
         lines.append(f"{rst} {to_hex16(x)} {to_hex16(y)}")
-    VECTOR_FILE.parent.mkdir(parents=True, exist_ok=True)
-    VECTOR_FILE.write_text("\n".join(lines) + "\n")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(lines) + "\n")
     return model
+
+
+def trial_vectors():
+    """One short stream, reset first, that every fault trial replays (tests T4, T5)."""
+    rng = random.Random(SEED + 1)
+    return [(1 if i == 0 else 0, rng.randint(XMIN, XMAX)) for i in range(TRIAL_SAMPLES)]
 
 
 def check_width(width):
@@ -147,8 +156,9 @@ def main():
     hand_checks()
     vectors = build_vectors()
     model = write_vectors(vectors)
+    write_vectors(trial_vectors(), TRIAL_FILE)
     print(f"Model hand checks passed. Wrote {len(vectors)} vectors to "
-          f"{VECTOR_FILE.relative_to(REPO)}")
+          f"{VECTOR_FILE.relative_to(REPO)} and {TRIAL_SAMPLES} to {TRIAL_FILE.relative_to(REPO)}")
 
     if args.check_width:
         check_width(args.check_width)
