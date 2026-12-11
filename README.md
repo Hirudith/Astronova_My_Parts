@@ -7,7 +7,7 @@ A static TMR (triple modular redundancy) FIR filter for Astronova, the team's re
 | Folder | Written by |
 |---|---|
 | `rtl/` (the circuits) | Hirudith |
-| `docs/SPEC.md`, `model/`, `sim/` (spec, reference model, testbenches, scripts) | Drafted with Claude (Anthropic's AI assistant); checked and owned by Hirudith |
+| `docs/SPEC.md`, `model/`, `sim/`, `scripts/` (spec, reference model, testbenches, scripts) | Drafted with Claude (Anthropic's AI assistant); checked and owned by Hirudith |
 
 ## Folders
 
@@ -16,6 +16,8 @@ docs/SPEC.md          what the circuits must do, and why each decision was made
 model/fir_model.py    Python reference model; writes the test vectors
 rtl/                  the circuits: fir8, then vote3 and fir8_tmr
 sim/                  testbenches and run scripts
+scripts/              Vivado simulation, build-and-report scripts, overhead table
+results/vivado/       Vivado numbers and reports, kept as evidence
 ```
 
 ## How to run a test (in WSL, with Icarus Verilog and Python 3)
@@ -25,14 +27,43 @@ cd /mnt/c/Users/hirud/OneDrive/Desktop/Astronova/github_my_parts/Astronova_My_Pa
 bash sim/run_fir8.sh
 ```
 
-The script checks the Python model, writes the test vectors, compiles `rtl/fir8.v` with its testbench, and prints `T1 PASS` or `T1 FAIL`.
+The script checks the Python model, writes the test vectors, compiles `rtl/fir8.sv` with its testbench, and prints `T1 PASS` or `T1 FAIL`.
+
+The code is SystemVerilog. Icarus accepts only part of it. If Icarus refuses a line that is valid SystemVerilog, run the same test in Vivado's simulator instead: make the vectors in WSL with `python3 model/fir_model.py`, then in the Vivado Tcl Shell:
+
+```
+cd C:/Users/hirud/OneDrive/Desktop/Astronova/github_my_parts/Astronova_My_Parts
+set argv [list fir8]
+source scripts/sim_xsim.tcl
+```
+
+## How to get size, timing and power from Vivado (Windows)
+
+Only after the design passes its simulation test. Open the **Vivado Tcl Shell** from the Start menu, then:
+
+```
+cd C:/Users/hirud/OneDrive/Desktop/Astronova/github_my_parts/Astronova_My_Parts
+set argv [list fir8]
+source scripts/vivado_ooc.tcl
+```
+
+It takes a few minutes and ends with a short summary. The rules it follows are in `docs/SPEC.md`, section 7. It writes:
+
+- `results/vivado/hw_summary.csv`: one row per design (LUTs, flip-flops, DSPs, block RAM, slack, fastest clock, power estimate, latency). This is the file to share.
+- `results/vivado/fir8/`: the utilization, timing, critical-path and power reports, kept as evidence.
+
+When `fir8_tmr` exists, run it the same way with `set argv [list fir8_tmr]`, then build the comparison table with overhead in % (in WSL or any terminal with Python):
+
+```
+python3 scripts/overhead.py
+```
 
 ## Progress
 
 | Stage | Test | Status |
 |---|---|---|
-| Spec v0.1 | | Draft, to confirm |
-| `fir8` | T1 | To write |
-| `vote3` | T2 | Not started |
+| Spec v0.3 (SystemVerilog) | | Draft, to confirm |
+| `fir8` | T1 | Passes (11 Dec): 2544 of 2544 outputs match |
+| `vote3` | T2 | Test ready (`bash sim/run_vote3.sh`); circuit to write |
 | `fir8_tmr` | T3 to T5 | Not started |
-| ZYBO build | T6 | Waiting for Vivado |
+| Vivado size and timing | T6 | Script ready (not yet run on a real design) |

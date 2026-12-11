@@ -6,7 +6,7 @@ sim/vectors/
 __pycache__/
 
 # Vivado output (rebuilt by the build script)
-vivado/
+/vivado/
 .Xil/
 *.jou
 *.log

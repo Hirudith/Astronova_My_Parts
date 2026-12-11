@@ -14,12 +14,12 @@
 
 module tb_fir8;
 
-    reg                clk      = 1'b0;
-    reg                rst      = 1'b1;
-    reg                in_valid = 1'b0;
-    reg  signed [15:0] x_in     = 16'sd0;
-    wire               out_valid;
-    wire signed [15:0] y_out;
+    logic               clk      = 1'b0;
+    logic               rst      = 1'b1;
+    logic               in_valid = 1'b0;
+    logic signed [15:0] x_in     = '0;
+    logic               out_valid;
+    logic signed [15:0] y_out;
 
     fir8 dut (
         .clk      (clk),
@@ -34,35 +34,29 @@ module tb_fir8;
 
     // Wait for the next rising edge, then 1 ns more so the outputs have settled.
     // Inputs are changed at that moment too, well away from the next edge.
-    task tick;
-        begin
-            @(posedge clk);
-            #1;
-        end
+    task automatic tick;
+        @(posedge clk);
+        #1;
     endtask
 
-    integer fd, n_fields, vec_rst, vec_x, vec_y;
-    integer samples = 0, errors = 0, gaps, g, seed;
-    reg [8*256-1:0] path;
-    reg signed [15:0] expected;
+    int fd, n_fields, vec_rst, vec_x, vec_y;
+    int samples = 0, errors = 0, gaps, seed = 20261209;
+    string path;
+    logic signed [15:0] expected;
 
-    task report_error;
-        input [8*40-1:0] what;
-        begin
-            errors = errors + 1;
-            if (errors <= 10)
-                $display("  ERROR at sample %0d: %0s (x = %0d, expected y = %0d, got y = %0d, out_valid = %b)",
-                         samples, what, $signed(x_in), expected, y_out, out_valid);
-        end
+    task automatic report_error(input string what);
+        errors++;
+        if (errors <= 10)
+            $display("  ERROR at sample %0d: %s (x = %0d, expected y = %0d, got y = %0d, out_valid = %b)",
+                     samples, what, x_in, expected, y_out, out_valid);
     endtask
 
     initial begin
-        seed = 20261209;
         if (!$value$plusargs("VECTORS=%s", path))
             path = "sim/vectors/fir_vectors.txt";
         fd = $fopen(path, "r");
         if (fd == 0) begin
-            $display("Cannot open the vector file. Run: python3 model/fir_model.py");
+            $display("Cannot open %s. Run: python3 model/fir_model.py", path);
             $finish;
         end
 
@@ -81,7 +75,7 @@ module tb_fir8;
                 end
 
                 gaps = {$random(seed)} % 3;          // 0, 1 or 2 idle cycles
-                for (g = 0; g < gaps; g = g + 1) begin
+                for (int g = 0; g < gaps; g++) begin
                     in_valid = 1'b0;
                     tick;
                     if (out_valid !== 1'b0) report_error("out_valid not 0 in an idle cycle");
@@ -89,10 +83,10 @@ module tb_fir8;
 
                 x_in = vec_x[15:0];                  // present the sample...
                 in_valid = 1'b1;
-                tick;                                // ...it is taken at this edge
-                if (out_valid !== 1'b1)  report_error("out_valid not 1 after a sample");
-                if (y_out !== expected)  report_error("wrong y_out");
-                samples = samples + 1;
+                tick;                              // ...it is taken at this edge
+                if (out_valid !== 1'b1) report_error("out_valid not 1 after a sample");
+                if (y_out !== expected) report_error("wrong y_out");
+                samples++;
             end
         end
         $fclose(fd);
@@ -102,7 +96,7 @@ module tb_fir8;
         if (out_valid !== 1'b0) report_error("out_valid not 0 after the last sample");
 
         if (samples == 0)
-            $display("T1 FAIL: no vectors were read from %0s", path);
+            $display("T1 FAIL: no vectors were read from %s", path);
         else if (errors == 0)
             $display("T1 PASS: all %0d outputs match the Python model.", samples);
         else
@@ -111,7 +105,7 @@ module tb_fir8;
     end
 
     initial begin                                    // safety net if something hangs
-        #10_000_000;
+        #10ms;
         $display("T1 FAIL: timeout");
         $finish;
     end
