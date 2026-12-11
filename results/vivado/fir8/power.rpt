@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2026.2 (win64) Build 6713330 Sat Nov 07 01:26:36 MST 2026
-| Date             : Fri Dec 11 11:36:36 2026
+| Date             : Fri Dec 11 11:46:12 2026
 | Host             : NykeX running 64-bit major release  (build 9200)
 | Command          : report_power -file C:/Users/hirud/OneDrive/Desktop/Astronova/github_my_parts/Astronova_My_Parts/vivado/fir8_xc7z010clg400-1_8.0ns/power.rpt
 | Design           : fir8
