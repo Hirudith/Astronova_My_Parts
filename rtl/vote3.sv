@@ -18,6 +18,8 @@ module vote3 #(
 );
 
     // TODO (Hirudith): write the voter here, following SPEC.md section 4.
-    // Run "bash sim/run_vote3.sh" from the repository root to test it (test T2).
+   assign y = (a & b) | (a & c) | (b & c) ;
 
+
+    // Run "bash sim/run_vote3.sh" from the repository root to test it (test T2)
 endmodule
