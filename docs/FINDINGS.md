@@ -7,7 +7,7 @@ Add an entry when something behaves differently from what was expected **and** i
 | # | Finding | What it changed | Status |
 |---|---|---|---|
 | 1 | The team's TMR voter averages instead of voting | Our own bit-by-bit voter (`vote3`) | Resolved |
-| 2 | Synthesis tools can merge the three TMR copies into one | `DONT_TOUCH` on each lane; test T6 | Open until T6 |
+| 2 | Synthesis tools can merge the three TMR copies into one | `DONT_TOUCH` on each lane; test T6 | Resolved |
 | 3 | Icarus refuses constant lists written `'{...}` | Eight separate constants; xsim as backup | Resolved |
 | 4 | Hold slack −0.502 ns on an input pin was not real | M3 | Resolved |
 | 5 | One-stage sum too slow for 125 MHz | Two stages at 100 MHz (F8, M7) | Resolved |
@@ -24,6 +24,7 @@ Add an entry when something behaves differently from what was expected **and** i
 
 - **Seen (30 Nov):** the open-source tool Yosys merged the three copies of an earlier TMR design into one, because they compute the same thing.
 - **Changed:** each lane of `fir8_tmr` carries `DONT_TOUCH`; test T6 checks that three copies survive in Vivado (SPEC sections 5 and 7).
+- **Checked (11 Dec, T6):** three copies kept in Vivado: 12 DSPs (4 per lane), one row per lane in the hierarchical report, `DONT_TOUCH` = 1 on all three.
 
 ## 3. Icarus refuses constant lists written `'{...}`
 

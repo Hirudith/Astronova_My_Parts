@@ -1,0 +1,11 @@
+parameter,fir8,fir8_tmr,overhead fir8_tmr
+LUTs,93,306,+229.0 %
+Flip-flops,115,345,+200.0 %
+DSPs,4,12,+200.0 %
+Block RAM tiles,0,0,+0 (absolute)
+Setup slack (ns),1.002,0.936,
+Fastest clock (MHz),111.1,110.3,
+"Dynamic power, estimate (W)",0.006,0.019,+216.7 %
+"Total power, estimate (W)",0.095,0.109,
+Latency (clock cycles),2,2,
+Outputs per clock cycle,1,1,

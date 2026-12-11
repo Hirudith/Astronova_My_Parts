@@ -1,3 +1,4 @@
 design,part,clock_period_ns,luts,ffs,dsps,bram_tiles,wns_ns,whs_ns,fmax_mhz,timing_met,power_total_w,power_dynamic_w,power_confidence,latency_cycles,outputs_per_cycle,vivado_version,date,notes
 fir8,xc7z010clg400-1,8.0,85,115,4,0,-0.871,0.085,112.7,no,0.097,0.007,Medium,2,1,2026.2,2026-12-11,out-of-context; zero I/O delay; hold checked between internal flip-flops only; power is a vectorless Vivado estimate
 fir8,xc7z010clg400-1,10.0,93,115,4,0,1.002,0.062,111.1,yes,0.095,0.006,Medium,2,1,2026.2,2026-12-11,out-of-context; zero I/O delay; hold checked between internal flip-flops only; power is a vectorless Vivado estimate
+fir8_tmr,xc7z010clg400-1,10.0,306,345,12,0,0.936,0.059,110.3,yes,0.109,0.019,Medium,2,1,2026.2,2026-12-11,out-of-context; zero I/O delay; hold checked between internal flip-flops only; power is a vectorless Vivado estimate

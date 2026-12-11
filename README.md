@@ -8,6 +8,7 @@ A static TMR (triple modular redundancy) FIR filter for Astronova, the team's re
 |---|---|---|
 | [`docs/SPEC.md`](docs/SPEC.md) | What each circuit must do, and how it is tested | Before changing a circuit's behaviour |
 | [`docs/DECISIONS.md`](docs/DECISIONS.md) | Every design choice and why, one row each | When a choice is made or changed |
+| [`TEAM_UPDATES.md`](TEAM_UPDATES.md) | Short notes for teammates: what changed and what they need to know | When something changes that a teammate depends on |
 | [`docs/LOG.md`](docs/LOG.md) | What was done each day, and the result | At the end of each working day |
 | [`docs/FINDINGS.md`](docs/FINDINGS.md) | Surprises met along the way, each with the decision or test it changed | When something behaves unexpectedly and changes a decision, a test or a reported number |
 | [`results/`](results/) | Numbers and reports from Vivado | Written by the scripts, never by hand |
@@ -76,7 +77,7 @@ python3 scripts/overhead.py
 | `fir8` | T1 | Passes (11 Dec): two-stage version (F6, option B), 2544 of 2544 outputs match, 2-cycle delay |
 | `vote3` | T2 | Passes (11 Dec): 8 of 8 one-bit cases, 10,000 of 10,000 17-bit cases |
 | `fir8_tmr` | T3 to T5 | Passes (11 Dec): no wrong outputs with one faulty lane (516 flips); 150 of 172 double flips wrong, as expected |
-| Vivado size and timing | T6 | `fir8` built 11 Dec at 10.0 ns, timing met (see Results); `fir8_tmr` to come |
+| Vivado size and timing | T6 | Passes (11 Dec): `fir8` and `fir8_tmr` at 10.0 ns, timing met, three copies kept (see Results) |
 
 ## Results so far
 
@@ -97,3 +98,19 @@ ZYBO chip (`xc7z010clg400-1`), 10.0 ns clock target (100 MHz, decision F8), buil
 | Latency | 2 clock cycles, one result per cycle (T1) |
 
 Earlier builds, kept in `hw_summary.csv` and the log: one stage at 8.0 ns (slack −6.100 ns, about 71 MHz) and two stages at 8.0 ns (slack −0.871 ns, about 113 MHz). Why 10.0 ns was chosen: decision F8 in [`docs/DECISIONS.md`](docs/DECISIONS.md).
+
+### `fir8_tmr` against `fir8`, 11 December 2026
+
+Same chip, 10.0 ns clock and settings (M7). Made with `python3 scripts/overhead.py`; saved in [`results/vivado/comparison.csv`](results/vivado/comparison.csv).
+
+| Measure | `fir8` | `fir8_tmr` | Overhead |
+|---|---|---|---|
+| LUTs | 93 | 306 | +229 % (three lanes = 279; the other 27 are the voter and mismatch logic) |
+| Flip-flops in slices | 115 | 345 | +200 % (stored bits in the code: 190 and 570) |
+| DSPs | 4 | 12 | +200 % (three copies kept: T6) |
+| Block RAM | 0 | 0 | 0 |
+| Setup slack | +1.002 ns | +0.936 ns | both met |
+| Fastest clock | 111.1 MHz | 110.3 MHz | |
+| Dynamic power (estimate) | 0.006 W | 0.019 W | +217 %, roughly 3 times; three-decimal estimates |
+| Total power (estimate) | 0.095 W | 0.109 W | mostly the chip's fixed power |
+| Latency, outputs per cycle | 2, 1 | 2, 1 | no change |
