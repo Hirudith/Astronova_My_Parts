@@ -2,12 +2,21 @@
 
 A static TMR (triple modular redundancy) FIR filter for Astronova, the team's research on space-weather-aware fault tolerance in SRAM-based FPGAs. It is built from zero to the spec in [`docs/SPEC.md`](docs/SPEC.md), first for the ZYBO board and later for the Nexys A7-100T.
 
+## Documents
+
+| File | What it holds | When to update it |
+|---|---|---|
+| [`docs/SPEC.md`](docs/SPEC.md) | What each circuit must do, and how it is tested | Before changing a circuit's behaviour |
+| [`docs/DECISIONS.md`](docs/DECISIONS.md) | Every design choice and why, one row each | When a choice is made or changed |
+| [`docs/LOG.md`](docs/LOG.md) | What was done each day, and the result | At the end of each working day |
+| [`results/`](results/) | Numbers and reports from Vivado | Written by the scripts, never by hand |
+
 ## Who wrote what
 
 | Folder | Written by |
 |---|---|
 | `rtl/` (the circuits) | Hirudith |
-| `docs/SPEC.md`, `model/`, `sim/`, `scripts/` (spec, reference model, testbenches, scripts) | Drafted with Claude (Anthropic's AI assistant); checked and owned by Hirudith |
+| `docs/`, `model/`, `sim/`, `scripts/` (spec, decisions, log, reference model, testbenches, scripts) | Drafted with Claude (Anthropic's AI assistant); checked and owned by Hirudith |
 
 ## Folders
 
@@ -81,12 +90,10 @@ ZYBO chip (`xc7z010clg400-1`), 8.0 ns clock target (125 MHz), built on its own w
 | DSPs | 4 (for 8 multiplications) |
 | Block RAM | 0 |
 | Setup slack at 8.0 ns | −6.100 ns: the longest path takes 14.1 ns, so 125 MHz is not met |
+| Hold slack (inside the block) | +0.166 ns: met |
 | Fastest clock this build allows | about 70.9 MHz |
 | Longest path | `x7` → `y_out[15]`: 4 DSPs and 12 carry blocks in a row (18 logic levels) |
 | Power (Vivado estimate) | 0.097 W total, 0.008 W dynamic |
 | Latency | 1 clock cycle (T1) |
 
-Open after this run:
-
-- The hold figure in the CSV (−0.502 ns) came from an input pin, which this build cannot judge (spec rule M3). The script now checks hold inside the block only; the next run replaces the row.
-- 125 MHz is not met, so the clock speed (spec decision F6) must be decided: a slower clock, or splitting the sum over two clock cycles.
+Open after this run: 125 MHz is not met, so the clock speed must be decided (decision F6 in [`docs/DECISIONS.md`](docs/DECISIONS.md)).

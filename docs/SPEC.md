@@ -1,6 +1,6 @@
 # Static TMR FIR filter: design specification
 
-Version 0.4, 11 December 2026. Drafted with Claude; to be confirmed by Hirudith. Change it whenever a decision changes, and note the change in section 10.
+Version 0.5, 11 December 2026. Drafted with Claude; to be confirmed by Hirudith. It says what the circuits must do and how they are tested; why each choice was made is in [`DECISIONS.md`](DECISIONS.md). Note every change in section 10.
 
 ## 1. Purpose
 
@@ -50,14 +50,7 @@ A sample taken at rising edge t has its result on `y_out` right after edge t, an
 
 ### Decisions
 
-| # | Decision | Why |
-|---|---|---|
-| F1 | Synchronous, active-high reset. | AMD's design-method guide (UG949) advises this for its FPGAs. Exercise E3: find the passage yourself. |
-| F2 | The 7 stored samples are cleared by the reset. | A reset gives every stored bit its own flip-flop. Without one, Vivado may pack the stored samples into LUTs used as shift registers (SRLs), where the bits sit in LUT memory. Flip-flops keep the state where the simulation can flip it. Exercise E4 asks how the SEM IP treats LUT memory. |
-| F3 | SystemVerilog (IEEE 1800-2017), only the parts that turn into hardware. Files end in `.sv`. Use `logic`, `always_ff` for flip-flops and `always_comb` for logic between them. | The current standard, used by the rest of the team, and fully supported by Vivado. `always_ff` and `always_comb` state what you mean, so the tools warn when the code does something else. |
-| F4 | Direct form: one multiplier per tap, nothing shared or folded. | Easiest to check against the formula, and a fault in one tap stays in that tap. |
-| F5 | Accumulator width: your answer to E1. | The smallest width that can never overflow. |
-| F6 | Clock speed: open. | Decided when Vivado reports timing on the ZYBO (board clock 125 MHz). |
+The choices behind this design (reset, storage, language, structure, sum width, clock speed) are decisions F1 to F7 in [`DECISIONS.md`](DECISIONS.md).
 
 ## 4. The voter (module `vote3`)
 
@@ -103,16 +96,7 @@ Testbenches for T2 to T5 are added after T1 passes.
 
 ### How size, timing and power are measured (T6)
 
-| # | Rule | Why |
-|---|---|---|
-| M1 | Each design is built on its own ("out of context"), not inside a board top. | The numbers then belong to the filter alone, not to the self-test logic or the board pins around it. |
-| M2 | Same chip, clock constraint, Vivado version and default settings for every design (rule R4). The ZYBO numbers use `xc7z010clg400-1` at 8.0 ns (125 MHz). | A difference between the designs can only come from the designs. |
-| M3 | Inputs and outputs get zero delay against the clock. Setup ("fast enough") is checked on every path; hold ("not too fast") only on paths between flip-flops inside the block. | Every input acts as if it comes from a flip-flop just outside, so the path from `x_in` through the multipliers is timed too. A hold check on an input pin depends on whatever drives that pin, which this build does not contain: in the first `fir8` run (11 Dec) it reported −0.502 ns on `x_in` → `x1` only because the imagined outside flip-flop gets its clock 0.97 ns earlier than the real ones. |
-| M4 | Numbers are read from the reports after routing, not after synthesis. | After routing, the wire delays are real; after synthesis they are guesses. |
-| M5 | Power is Vivado's estimate, with its default activity guess, and is always labelled as an estimate. | Only a measurement on the board (decision D9) counts as measured power. |
-| M6 | Overhead = (protected − unprotected) / unprotected × 100 %. When the unprotected count is 0, the absolute difference is given instead. | The formula in the task sheet; a percentage of zero has no meaning. |
-
-Run with `scripts/vivado_ooc.tcl` (one design at a time), then `python3 scripts/overhead.py` for the table. Each run adds or replaces that design's row in `results/vivado/hw_summary.csv`.
+The measurement rules are decisions M1 to M6 in [`DECISIONS.md`](DECISIONS.md). Run with `scripts/vivado_ooc.tcl` (one design at a time), then `python3 scripts/overhead.py` for the table. Each run adds or replaces that design's row in `results/vivado/hw_summary.csv`.
 
 ## 8. Board plan for the ZYBO (when Vivado is ready)
 
@@ -138,3 +122,4 @@ Write your answers in your journal first, then bring the result into this spec.
 | 0.2 | 10 Dec 2026 | Added how size, timing and power are measured, rules M1 to M6 (drafted with Claude). |
 | 0.3 | 10 Dec 2026 | F3 changed from Verilog-2001 to SystemVerilog at Hirudith's request; files renamed to `.sv`; simulator notes added (drafted with Claude). |
 | 0.4 | 11 Dec 2026 | M3: hold checked between internal flip-flops only, after the first `fir8` build (drafted with Claude). |
+| 0.5 | 11 Dec 2026 | Decisions F1 to F7 and rules M1 to M6 moved to `DECISIONS.md`, so each is written in one place (drafted with Claude). |
