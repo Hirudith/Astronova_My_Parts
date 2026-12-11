@@ -74,8 +74,8 @@ python3 scripts/overhead.py
 |---|---|---|
 | Spec v0.7 (SystemVerilog) | | Draft, to confirm |
 | `fir8` | T1 | Passes (11 Dec): two-stage version (F6, option B), 2544 of 2544 outputs match, 2-cycle delay |
-| `vote3` | T2 | Test ready (`bash sim/run_vote3.sh`); circuit to write |
-| `fir8_tmr` | T3 to T5 | Not started |
+| `vote3` | T2 | Passes (11 Dec): 8 of 8 one-bit cases, 10,000 of 10,000 17-bit cases |
+| `fir8_tmr` | T3 to T5 | Passes (11 Dec): no wrong outputs with one faulty lane (516 flips); 150 of 172 double flips wrong, as expected |
 | Vivado size and timing | T6 | `fir8` built 11 Dec at 10.0 ns, timing met (see Results); `fir8_tmr` to come |
 
 ## Results so far

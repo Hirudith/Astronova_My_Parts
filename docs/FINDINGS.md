@@ -13,6 +13,7 @@ Add an entry when something behaves differently from what was expected **and** i
 | 5 | One-stage sum too slow for 125 MHz | Two stages at 100 MHz (F8, M7) | Resolved |
 | 6 | A reset throws away a result still in the pipeline | Spec timing text; T1 waits before resets | Resolved |
 | 7 | The report's flip-flop count is not the number of stored bits | M8, S1 | Resolved |
+| 8 | With two faulty lanes, `mismatch` blames the healthy lane | Tell Rivija; state the limit in the paper | Open |
 
 ## 1. The team's TMR voter averages instead of voting
 
@@ -72,6 +73,12 @@ Add an entry when something behaves differently from what was expected **and** i
 foreach c [get_cells -hier -filter {REF_NAME == DSP48E1}] { puts "$c: AREG=[get_property AREG $c] BREG=[get_property BREG $c] CREG=[get_property CREG $c] MREG=[get_property MREG $c] PREG=[get_property PREG $c]" }
 foreach n {x1 x2 x3 x4 x5 x6 x7 half_a_q half_b_q valid_1 y_out out_valid} { puts "$n: [llength [get_cells -hier -filter "REF_NAME == FDRE && NAME =~ ${n}_reg*"]] slice flip-flops" }
 ```
+
+## 8. With two faulty lanes, `mismatch` blames the healthy lane
+
+- **Seen (11 Dec, T5):** the same bit flipped in lanes 0 and 1 gave a wrong output in 150 of 172 cases, and in all 150 `mismatch` pointed at lane 2, the healthy one: two equal wrong answers win the vote.
+- **Why it matters:** anything that uses `mismatch` to choose which lane to repair, or to judge that protection worked, acts on the wrong lane once two lanes are faulty.
+- **Changed:** nothing in the circuit yet. To tell Rivija (his controller); the paper states that `mismatch` is only trustworthy while at most one lane is faulty.
 
 ---
 

@@ -8,7 +8,7 @@ What was done on Hirudith's part, newest first. One entry per working day, five 
 - First Vivado build on the ZYBO chip at 8.0 ns: 53 LUTs, 129 flip-flops, 4 DSPs, 0 block RAM; setup slack −6.1 ns (longest path 14.1 ns, about 71 MHz); hold +0.166 ns; power estimate 0.097 W. Numbers in `results/vivado/hw_summary.csv`.
 - Script fixed to check hold inside the block only (M3); first run's −0.502 ns was an input-pin artifact.
 - Documents reorganised: decisions in `docs/DECISIONS.md`, this log, spec v0.5.
-- Clock decided (F8, M7): two stages at 10.0 ns (100 MHz, the Nexys A7's clock). T1 passes with a 2-cycle delay, 2,544 of 2,544. Vivado at 10.0 ns: timing met, slack +1.002 ns (about 111 MHz), 93 LUTs, 115 slice flip-flops for 190 stored bits (the other 76 are inside the DSP blocks, checked: `docs/FINDINGS.md`, finding 7). S1 decided: T4 skips the 18 always-0 bits (simplicity). Next: Nexys A7 chip build; F7; CSV to Rivija; `vote3` (T2); `fir8_tmr`.
+- Clock decided (F8, M7): two stages at 10.0 ns (100 MHz, the Nexys A7's clock). T1 passes with a 2-cycle delay, 2,544 of 2,544. Vivado at 10.0 ns: timing met, slack +1.002 ns (about 111 MHz), 93 LUTs, 115 slice flip-flops for 190 stored bits (the other 76 are inside the DSP blocks, checked: `docs/FINDINGS.md`, finding 7). S1 decided: T4 skips the 18 always-0 bits (simplicity). `vote3` passes T2; `fir8_tmr` passes T3 to T5 (T4: 516 single flips, 0 wrong outputs; T5: 150 of 172 double flips wrong, and `mismatch` then blames the healthy lane: finding 8). Next: Vivado T6 for `fir8_tmr`; F7; CSV and finding 8 to Rivija; Nexys A7 chip build.
 
 ## 10 Dec 2026
 
