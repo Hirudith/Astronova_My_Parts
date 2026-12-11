@@ -12,7 +12,7 @@ Add an entry when something behaves differently from what was expected **and** i
 | 4 | Hold slack −0.502 ns on an input pin was not real | M3 | Resolved |
 | 5 | One-stage sum too slow for 125 MHz | Two stages at 100 MHz (F8, M7) | Resolved |
 | 6 | A reset throws away a result still in the pipeline | Spec timing text; T1 waits before resets | Resolved |
-| 7 | The report's flip-flop count is not the number of stored bits | M8; S1 open | Checked 11 Dec; S1 to decide |
+| 7 | The report's flip-flop count is not the number of stored bits | M8, S1 | Resolved |
 
 ## 1. The team's TMR voter averages instead of voting
 
@@ -65,7 +65,7 @@ Add an entry when something behaves differently from what was expected **and** i
 - **Also seen:** AREG=2 is a two-step queue inside a DSP, and CREG=1 stores the value added in from outside: Vivado moved flip-flops across the adders to shorten paths without changing any result. The DSP registers are wider than our numbers (A input 30 bits, C and P 48 bits), so the chip may hold more flip-flops than the 190 in the code, and simulation cannot flip those.
 - **Rejected:** "Vivado deletes the always-0 bits". All 30 bits of `half_a_q`, including the 9 that are always 0, are slice flip-flops.
 - **Why it matters:** fault counts use the 190 bits in the code, and the paper says where they are after the build. A flip in an always-0 bit adds at most 256 and never reaches bit 15 (the lowest bit of `y_out`), so it is always masked.
-- **Changed:** M8 (count stored bits from the code). S1 (flip the always-0 bits in T4?) is still to decide; recommended: include them, reported as their own group, because they exist in the hardware.
+- **Changed:** M8 (count stored bits from the code). S1: T4 does not flip the 18 always-0 bits, for simplicity; they stay in the 190 and the paper says why they were left out.
 - **To check again** after any build, in the same Vivado Tcl Shell:
 
 ```

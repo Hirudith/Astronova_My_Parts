@@ -37,4 +37,4 @@ Every design choice for Hirudith's part, one row each: what was chosen and why. 
 
 | # | Decision | Why | Date | Status |
 |---|---|---|---|---|
-| S1 | Should T4 flip the stored bits that are always 0 (the lowest 9 bits of each half-sum)? | Checked 11 Dec: they exist in the hardware (all 30 bits of `half_a_q` are slice flip-flops), so an upset can hit them; a flip there can never change the output. Recommended: include them and report them as their own group, so the "masked" share stays honest ([`FINDINGS.md`](FINDINGS.md), finding 7). | — | **Open** |
+| S1 | T4 does **not** flip the 18 stored bits that are always 0 (the lowest 9 bits of `half_a_q` and of `half_b_q`). They still count in the 190 stored bits, and the paper says they were left out and why. | Chosen by Hirudith for simplicity: a flip there can never change the output (it adds at most 256 and never reaches bit 15), so flipping it only adds trials that are known in advance to be masked. The bits do exist in the hardware (checked, [`FINDINGS.md`](FINDINGS.md), finding 7). | 11 Dec | Decided |
