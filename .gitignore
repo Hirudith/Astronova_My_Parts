@@ -11,3 +11,5 @@ __pycache__/
 *.jou
 *.log
 *.str
+clockInfo.txt
+vivado_featurestore.json

@@ -82,7 +82,9 @@ set dsps  [find_value $util {^\|\s*DSPs\s*\|\s*([0-9.]+)}]
 set bram  [find_value $util {^\|\s*Block RAM Tile\s*\|\s*([0-9.]+)}]
 
 set setup_path [get_timing_paths -delay_type max -max_paths 1 -nworst 1]
-set hold_path  [get_timing_paths -delay_type min -max_paths 1 -nworst 1]
+# Hold (the "too fast" check) only between flip-flops inside the block: a path from an
+# input pin depends on whatever drives that pin, which this build does not contain.
+set hold_path  [get_timing_paths -delay_type min -max_paths 1 -nworst 1 -from [all_registers]]
 set wns [expr {[llength $setup_path] ? [get_property SLACK $setup_path] : "NA"}]
 set whs [expr {[llength $hold_path]  ? [get_property SLACK $hold_path]  : "NA"}]
 if {[string is double -strict $wns]} {
@@ -107,7 +109,7 @@ set header "design,part,clock_period_ns,luts,ffs,dsps,bram_tiles,wns_ns,whs_ns,f
 set row [join [list $top $part $period $luts $ffs $dsps $bram $wns $whs $fmax $met \
                     $p_tot $p_dyn $p_cnf $lat $opc [version -short] \
                     [clock format [clock seconds] -format %Y-%m-%d] \
-                    "out-of-context; zero I/O delay; power is a vectorless Vivado estimate"] ","]
+                    "out-of-context; zero I/O delay; hold checked between internal flip-flops only; power is a vectorless Vivado estimate"] ","]
 
 set csv [file join $res_dir hw_summary.csv]
 set rows {}

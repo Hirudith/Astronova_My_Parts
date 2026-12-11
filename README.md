@@ -62,8 +62,31 @@ python3 scripts/overhead.py
 
 | Stage | Test | Status |
 |---|---|---|
-| Spec v0.3 (SystemVerilog) | | Draft, to confirm |
+| Spec v0.4 (SystemVerilog) | | Draft, to confirm |
 | `fir8` | T1 | Passes (11 Dec): 2544 of 2544 outputs match |
 | `vote3` | T2 | Test ready (`bash sim/run_vote3.sh`); circuit to write |
 | `fir8_tmr` | T3 to T5 | Not started |
-| Vivado size and timing | T6 | Script ready (not yet run on a real design) |
+| Vivado size and timing | T6 | `fir8` built 11 Dec (see Results); `fir8_tmr` to come |
+
+## Results so far
+
+### `fir8` in Vivado, 11 December 2026
+
+ZYBO chip (`xc7z010clg400-1`), 8.0 ns clock target (125 MHz), built on its own without board pins, Vivado 2026.2. All numbers: [`results/vivado/hw_summary.csv`](results/vivado/hw_summary.csv); full reports: [`results/vivado/fir8/`](results/vivado/fir8/).
+
+| Measure | Value |
+|---|---|
+| LUTs | 53 |
+| Flip-flops | 129 (7 stored samples × 16 bits, 16 for `y_out`, 1 for `out_valid`) |
+| DSPs | 4 (for 8 multiplications) |
+| Block RAM | 0 |
+| Setup slack at 8.0 ns | −6.100 ns: the longest path takes 14.1 ns, so 125 MHz is not met |
+| Fastest clock this build allows | about 70.9 MHz |
+| Longest path | `x7` → `y_out[15]`: 4 DSPs and 12 carry blocks in a row (18 logic levels) |
+| Power (Vivado estimate) | 0.097 W total, 0.008 W dynamic |
+| Latency | 1 clock cycle (T1) |
+
+Open after this run:
+
+- The hold figure in the CSV (−0.502 ns) came from an input pin, which this build cannot judge (spec rule M3). The script now checks hold inside the block only; the next run replaces the row.
+- 125 MHz is not met, so the clock speed (spec decision F6) must be decided: a slower clock, or splitting the sum over two clock cycles.

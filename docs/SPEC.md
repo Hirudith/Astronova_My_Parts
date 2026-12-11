@@ -1,6 +1,6 @@
 # Static TMR FIR filter: design specification
 
-Version 0.3, 10 December 2026. Drafted with Claude; to be confirmed by Hirudith. Change it whenever a decision changes, and note the change in section 10.
+Version 0.4, 11 December 2026. Drafted with Claude; to be confirmed by Hirudith. Change it whenever a decision changes, and note the change in section 10.
 
 ## 1. Purpose
 
@@ -107,7 +107,7 @@ Testbenches for T2 to T5 are added after T1 passes.
 |---|---|---|
 | M1 | Each design is built on its own ("out of context"), not inside a board top. | The numbers then belong to the filter alone, not to the self-test logic or the board pins around it. |
 | M2 | Same chip, clock constraint, Vivado version and default settings for every design (rule R4). The ZYBO numbers use `xc7z010clg400-1` at 8.0 ns (125 MHz). | A difference between the designs can only come from the designs. |
-| M3 | Inputs and outputs get zero delay against the clock. | Every input acts as if it comes from a flip-flop just outside, so the path from `x_in` through the multipliers is timed too. |
+| M3 | Inputs and outputs get zero delay against the clock. Setup ("fast enough") is checked on every path; hold ("not too fast") only on paths between flip-flops inside the block. | Every input acts as if it comes from a flip-flop just outside, so the path from `x_in` through the multipliers is timed too. A hold check on an input pin depends on whatever drives that pin, which this build does not contain: in the first `fir8` run (11 Dec) it reported −0.502 ns on `x_in` → `x1` only because the imagined outside flip-flop gets its clock 0.97 ns earlier than the real ones. |
 | M4 | Numbers are read from the reports after routing, not after synthesis. | After routing, the wire delays are real; after synthesis they are guesses. |
 | M5 | Power is Vivado's estimate, with its default activity guess, and is always labelled as an estimate. | Only a measurement on the board (decision D9) counts as measured power. |
 | M6 | Overhead = (protected − unprotected) / unprotected × 100 %. When the unprotected count is 0, the absolute difference is given instead. | The formula in the task sheet; a percentage of zero has no meaning. |
@@ -137,3 +137,4 @@ Write your answers in your journal first, then bring the result into this spec.
 | 0.1 | 9 Dec 2026 | First draft (drafted with Claude). |
 | 0.2 | 10 Dec 2026 | Added how size, timing and power are measured, rules M1 to M6 (drafted with Claude). |
 | 0.3 | 10 Dec 2026 | F3 changed from Verilog-2001 to SystemVerilog at Hirudith's request; files renamed to `.sv`; simulator notes added (drafted with Claude). |
+| 0.4 | 11 Dec 2026 | M3: hold checked between internal flip-flops only, after the first `fir8` build (drafted with Claude). |
