@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2026.2 (win64) Build 6713330 Sat Nov 07 01:26:36 MST 2026
-| Date             : Fri Dec 11 17:57:05 2026
+| Date             : Fri Dec 11 18:32:06 2026
 | Host             : NykeX running 64-bit major release  (build 9200)
 | Command          : report_power -file C:/Users/hirud/OneDrive/Desktop/Astronova/github_my_parts/Astronova_My_Parts/vivado/fir8_tmr_xc7z010clg400-1_10.0ns/power.rpt
 | Design           : fir8_tmr
@@ -53,13 +53,13 @@ Table of Contents
 | On-Chip                 | Power (W) | Used     | Available | Utilization (%) |
 +-------------------------+-----------+----------+-----------+-----------------+
 | Clocks                  |     0.005 |        3 |       --- |             --- |
-| Slice Logic             |     0.002 |      769 |       --- |             --- |
+| Slice Logic             |     0.002 |      766 |       --- |             --- |
 |   LUT as Logic          |     0.002 |      266 |     17600 |            1.51 |
 |   CARRY4                |    <0.001 |       60 |      4400 |            1.36 |
 |   Register              |    <0.001 |      345 |     35200 |            0.98 |
-|   LUT as Shift Register |    <0.001 |       40 |      6000 |            0.67 |
+|   LUT as Shift Register |    <0.001 |       48 |      6000 |            0.80 |
 |   Others                |     0.000 |       14 |       --- |             --- |
-| Signals                 |     0.003 |      978 |       --- |             --- |
+| Signals                 |     0.003 |      975 |       --- |             --- |
 | DSPs                    |     0.008 |       12 |        80 |           15.00 |
 | Static Power            |     0.090 |          |           |                 |
 | Total                   |     0.109 |          |           |                 |

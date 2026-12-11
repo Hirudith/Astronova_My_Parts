@@ -36,7 +36,7 @@ Short notes from Hirudith's part for the rest of the team, newest first. Full de
 
 | | `fir8` | `fir8_tmr` | Overhead |
 |---|---|---|---|
-| LUTs | 93 | 306 | +229 % |
+| LUTs | 94 | 314 | +234 % |
 | Flip-flops | 115 | 345 | +200 % |
 | DSPs | 4 | 12 | +200 % |
 | Dynamic power | 0.006 W | 0.019 W | about 3 times |
@@ -45,7 +45,7 @@ Both meet timing at 100 MHz. Full table: [`results/vivado/comparison.csv`](resul
 
 ### Two things for your controller
 
-1. **Read `mismatch` only while `out_valid` is 1.** Before the first result after a reset its value is not meaningful (decision F7, being settled this week).
+1. **`mismatch` is 0 from a reset on.** A reset now clears `y_out` in every lane (decision F7), so the flags only turn on for a real disagreement.
 2. **`mismatch` can blame the wrong lane.** When two lanes fail the same way, they win the vote and `mismatch` points at the healthy lane (all 150 cases in the test). Do not use it to choose which lane to repair once more than one lane may be faulty (finding 8).
 
 ### What I need from you

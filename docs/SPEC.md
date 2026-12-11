@@ -1,6 +1,6 @@
 # Static TMR FIR filter: design specification
 
-Version 0.7, 11 December 2026. Drafted with Claude; to be confirmed by Hirudith. It says what the circuits must do and how they are tested; why each choice was made is in [`DECISIONS.md`](DECISIONS.md). Note every change in section 10.
+Version 0.8, 11 December 2026. Drafted with Claude; to be confirmed by Hirudith. It says what the circuits must do and how they are tested; why each choice was made is in [`DECISIONS.md`](DECISIONS.md). Note every change in section 10.
 
 ## 1. Purpose
 
@@ -38,7 +38,7 @@ y[n] = floor( (h[0]·x[n] + h[1]·x[n−1] + … + h[7]·x[n−7]) / 2^15 )
 | Port | Direction | Width | Meaning |
 |---|---|---|---|
 | `clk` | in | 1 | Clock. Everything happens on the rising edge. |
-| `rst` | in | 1 | Reset, synchronous and active high: at a rising edge with `rst` = 1, the 7 stored samples become 0 and `out_valid` becomes 0. |
+| `rst` | in | 1 | Reset, synchronous and active high: at a rising edge with `rst` = 1, the 7 stored samples become 0, `y_out` becomes 0 and `out_valid` becomes 0 (decision F7). |
 | `in_valid` | in | 1 | 1 = `x_in` holds a new sample, taken at this rising edge. |
 | `x_in` | in | 16, signed | Input sample. |
 | `out_valid` | out | 1 | 1 while `y_out` holds a new result (see Timing), otherwise 0. |
@@ -125,3 +125,4 @@ Write your answers in your journal first, then bring the result into this spec.
 | 0.5 | 11 Dec 2026 | Decisions F1 to F7 and rules M1 to M6 moved to `DECISIONS.md`, so each is written in one place (drafted with Claude). |
 | 0.6 | 11 Dec 2026 | `fir8` in two stages (F6, option B): timing section and `out_valid` row changed to a 2-cycle delay; T1 checks every edge against the expected delay (drafted with Claude). |
 | 0.7 | 11 Dec 2026 | Clock 10.0 ns (100 MHz) for every design (decisions F8, M7); ZYBO board build needs a clock block; stored bits counted from the code (M8; `FINDINGS.md`, finding 7) (drafted with Claude). |
+| 0.8 | 11 Dec 2026 | Reset also clears `y_out` (decision F7) (drafted with Claude). |

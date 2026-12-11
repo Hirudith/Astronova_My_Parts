@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2026.2 (win64) Build 6713330 Sat Nov 07 01:26:36 MST 2026
-| Date             : Fri Dec 11 15:10:05 2026
+| Date             : Fri Dec 11 18:19:08 2026
 | Host             : NykeX running 64-bit major release  (build 9200)
 | Command          : report_power -file C:/Users/hirud/OneDrive/Desktop/Astronova/github_my_parts/Astronova_My_Parts/vivado/fir8_xc7z010clg400-1_10.0ns/power.rpt
 | Design           : fir8
@@ -54,12 +54,12 @@ Table of Contents
 +-------------------------+-----------+----------+-----------+-----------------+
 | Clocks                  |     0.001 |        3 |       --- |             --- |
 | Slice Logic             |    <0.001 |      242 |       --- |             --- |
-|   LUT as Logic          |    <0.001 |       77 |     17600 |            0.44 |
+|   LUT as Logic          |    <0.001 |       78 |     17600 |            0.44 |
 |   CARRY4                |    <0.001 |       18 |      4400 |            0.41 |
 |   Register              |    <0.001 |      115 |     35200 |            0.33 |
 |   LUT as Shift Register |    <0.001 |       16 |      6000 |            0.27 |
 |   Others                |     0.000 |        4 |       --- |             --- |
-| Signals                 |    <0.001 |      303 |       --- |             --- |
+| Signals                 |    <0.001 |      302 |       --- |             --- |
 | DSPs                    |     0.003 |        4 |        80 |            5.00 |
 | Static Power            |     0.090 |          |           |                 |
 | Total                   |     0.095 |          |           |                 |

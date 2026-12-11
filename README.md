@@ -81,19 +81,19 @@ python3 scripts/overhead.py
 
 ## Results so far
 
-### `fir8` (two stages) in Vivado, 11 December 2026
+### `fir8` (two stages) in Vivado, 11 December 2026 (rebuilt after decision F7)
 
 ZYBO chip (`xc7z010clg400-1`), 10.0 ns clock target (100 MHz, decision F8), built on its own without board pins, Vivado 2026.2. All numbers: [`results/vivado/hw_summary.csv`](results/vivado/hw_summary.csv); full reports: [`results/vivado/fir8/`](results/vivado/fir8/).
 
 | Measure | Value |
 |---|---|
-| LUTs | 93 |
+| LUTs | 94 |
 | Flip-flops in slices | 115 (the code stores 190 bits; the other 76 are inside the DSP blocks: see [`docs/FINDINGS.md`](docs/FINDINGS.md), finding 7) |
 | DSPs | 4 (for 8 multiplications) |
 | Block RAM | 0 |
-| Setup slack at 10.0 ns | +1.002 ns: met |
-| Hold slack (inside the block) | +0.062 ns: met |
-| Fastest clock this build allows | about 111.1 MHz |
+| Setup slack at 10.0 ns | +0.989 ns: met |
+| Hold slack (inside the block) | +0.135 ns: met |
+| Fastest clock this build allows | about 111.0 MHz |
 | Power (Vivado estimate) | 0.095 W total, 0.006 W dynamic |
 | Latency | 2 clock cycles, one result per cycle (T1) |
 
@@ -101,16 +101,18 @@ Earlier builds, kept in `hw_summary.csv` and the log: one stage at 8.0 ns (slack
 
 ### `fir8_tmr` against `fir8`, 11 December 2026
 
+Rebuilt after decision F7 (reset also clears `y_out`).
+
 Same chip, 10.0 ns clock and settings (M7). Made with `python3 scripts/overhead.py`; saved in [`results/vivado/comparison.csv`](results/vivado/comparison.csv).
 
 | Measure | `fir8` | `fir8_tmr` | Overhead |
 |---|---|---|---|
-| LUTs | 93 | 306 | +229 % (three lanes = 279; the other 27 are the voter and mismatch logic) |
+| LUTs | 94 | 314 | +234 % (three lanes = 282; the other 32 are the voter and mismatch logic) |
 | Flip-flops in slices | 115 | 345 | +200 % (stored bits in the code: 190 and 570) |
 | DSPs | 4 | 12 | +200 % (three copies kept: T6) |
 | Block RAM | 0 | 0 | 0 |
-| Setup slack | +1.002 ns | +0.936 ns | both met |
-| Fastest clock | 111.1 MHz | 110.3 MHz | |
+| Setup slack | +0.989 ns | +0.821 ns | both met |
+| Fastest clock | 111.0 MHz | 108.9 MHz | |
 | Dynamic power (estimate) | 0.006 W | 0.019 W | +217 %, roughly 3 times; three-decimal estimates |
 | Total power (estimate) | 0.095 W | 0.109 W | mostly the chip's fixed power |
 | Latency, outputs per cycle | 2, 1 | 2, 1 | no change |

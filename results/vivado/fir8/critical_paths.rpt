@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.2 (win64) Build 6713330 Sat Nov 07 01:26:36 MST 2026
-| Date         : Fri Dec 11 15:10:05 2026
+| Date         : Fri Dec 11 18:19:08 2026
 | Host         : NykeX running 64-bit major release  (build 9200)
 | Command      : report_timing -max_paths 5 -file C:/Users/hirud/OneDrive/Desktop/Astronova/github_my_parts/Astronova_My_Parts/vivado/fir8_xc7z010clg400-1_10.0ns/critical_paths.rpt
 | Design       : fir8
@@ -12,59 +12,7 @@ Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanc
 
 Timing Report
 
-Slack (MET) :             1.002ns  (required time - arrival time)
-  Source:                 half_b_q0/CLK
-                            (rising edge-triggered cell DSP48E1 clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
-  Destination:            half_b_q_reg/C[41]
-                            (rising edge-triggered cell DSP48E1 clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
-  Path Group:             clk
-  Path Type:              Setup (Max at Slow Process Corner)
-  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
-  Data Path Delay:        7.031ns  (logic 4.773ns (67.884%)  route 2.258ns (32.116%))
-  Logic Levels:           2  (CARRY4=1 LUT2=1)
-  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
-    Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
-    Source Clock Delay      (SCD):    0.973ns
-    Clock Pessimism Removal (CPR):    0.000ns
-  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
-    Total System Jitter     (TSJ):    0.071ns
-    Total Input Jitter      (TIJ):    0.000ns
-    Discrete Jitter          (DJ):    0.000ns
-    Phase Error              (PE):    0.000ns
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-                         (clock clk rise edge)        0.000     0.000 r  
-                                                      0.000     0.000 r  clk (IN)
-                         net (fo=134, unset)          0.973     0.973    clk
-    DSP48_X1Y16          DSP48E1                                      r  half_b_q0/CLK
-  -------------------------------------------------------------------    -------------------
-    DSP48_X1Y16          DSP48E1 (Prop_dsp48e1_CLK_P[27])
-                                                      4.009     4.982 r  half_b_q0/P[27]
-                         net (fo=3, routed)           1.364     6.346    half_b_q0_n_78
-    SLICE_X31Y45         LUT2 (Prop_lut2_I1_O)        0.124     6.470 r  half_b_q_reg_i_10/O
-                         net (fo=1, routed)           0.000     6.470    half_b_q_reg_i_10_n_0
-    SLICE_X31Y45         CARRY4 (Prop_carry4_S[1]_O[3])
-                                                      0.640     7.110 r  half_b_q_reg_i_2/O[3]
-                         net (fo=19, routed)          0.894     8.004    C[29]
-    DSP48_X1Y17          DSP48E1                                      r  half_b_q_reg/C[41]
-  -------------------------------------------------------------------    -------------------
-
-                         (clock clk rise edge)       10.000    10.000 r  
-                                                      0.000    10.000 r  clk (IN)
-                         net (fo=134, unset)          0.924    10.924    clk
-    DSP48_X1Y17          DSP48E1                                      r  half_b_q_reg/CLK
-                         clock pessimism              0.000    10.924    
-                         clock uncertainty           -0.035    10.889    
-    DSP48_X1Y17          DSP48E1 (Setup_dsp48e1_CLK_C[41])
-                                                     -1.883     9.006    half_b_q_reg
-  -------------------------------------------------------------------
-                         required time                          9.006    
-                         arrival time                          -8.004    
-  -------------------------------------------------------------------
-                         slack                                  1.002    
-
-Slack (MET) :             1.069ns  (required time - arrival time)
+Slack (MET) :             0.989ns  (required time - arrival time)
   Source:                 half_b_q0/CLK
                             (rising edge-triggered cell DSP48E1 clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
   Destination:            half_b_q_reg/C[43]
@@ -72,8 +20,8 @@ Slack (MET) :             1.069ns  (required time - arrival time)
   Path Group:             clk
   Path Type:              Setup (Max at Slow Process Corner)
   Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
-  Data Path Delay:        6.964ns  (logic 4.773ns (68.535%)  route 2.191ns (31.465%))
-  Logic Levels:           2  (CARRY4=1 LUT2=1)
+  Data Path Delay:        7.043ns  (logic 5.312ns (75.418%)  route 1.731ns (24.582%))
+  Logic Levels:           5  (CARRY4=5)
   Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
     Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
     Source Clock Delay      (SCD):    0.973ns
@@ -91,14 +39,24 @@ Slack (MET) :             1.069ns  (required time - arrival time)
                          net (fo=134, unset)          0.973     0.973    clk
     DSP48_X1Y16          DSP48E1                                      r  half_b_q0/CLK
   -------------------------------------------------------------------    -------------------
-    DSP48_X1Y16          DSP48E1 (Prop_dsp48e1_CLK_P[27])
-                                                      4.009     4.982 r  half_b_q0/P[27]
-                         net (fo=3, routed)           1.364     6.346    half_b_q0_n_78
-    SLICE_X31Y45         LUT2 (Prop_lut2_I1_O)        0.124     6.470 r  half_b_q_reg_i_10/O
-                         net (fo=1, routed)           0.000     6.470    half_b_q_reg_i_10_n_0
-    SLICE_X31Y45         CARRY4 (Prop_carry4_S[1]_O[3])
-                                                      0.640     7.110 r  half_b_q_reg_i_2/O[3]
-                         net (fo=19, routed)          0.827     7.937    C[29]
+    DSP48_X1Y16          DSP48E1 (Prop_dsp48e1_CLK_P[10])
+                                                      4.009     4.982 r  half_b_q0/P[10]
+                         net (fo=1, routed)           0.807     5.789    half_b_q0_n_95
+    SLICE_X32Y41         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.637     6.426 r  half_b_q_reg_i_6/CO[3]
+                         net (fo=1, routed)           0.000     6.426    half_b_q_reg_i_6_n_0
+    SLICE_X32Y42         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     6.543 r  half_b_q_reg_i_5/CO[3]
+                         net (fo=1, routed)           0.000     6.543    half_b_q_reg_i_5_n_0
+    SLICE_X32Y43         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     6.660 r  half_b_q_reg_i_4/CO[3]
+                         net (fo=1, routed)           0.000     6.660    half_b_q_reg_i_4_n_0
+    SLICE_X32Y44         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     6.777 r  half_b_q_reg_i_3/CO[3]
+                         net (fo=1, routed)           0.000     6.777    half_b_q_reg_i_3_n_0
+    SLICE_X32Y45         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.315     7.092 r  half_b_q_reg_i_2/O[3]
+                         net (fo=19, routed)          0.925     8.016    C[29]
     DSP48_X1Y17          DSP48E1                                      r  half_b_q_reg/C[43]
   -------------------------------------------------------------------    -------------------
 
@@ -109,23 +67,23 @@ Slack (MET) :             1.069ns  (required time - arrival time)
                          clock pessimism              0.000    10.924    
                          clock uncertainty           -0.035    10.889    
     DSP48_X1Y17          DSP48E1 (Setup_dsp48e1_CLK_C[43])
-                                                     -1.883     9.006    half_b_q_reg
+                                                     -1.884     9.005    half_b_q_reg
   -------------------------------------------------------------------
-                         required time                          9.006    
-                         arrival time                          -7.937    
+                         required time                          9.005    
+                         arrival time                          -8.016    
   -------------------------------------------------------------------
-                         slack                                  1.069    
+                         slack                                  0.989    
 
-Slack (MET) :             1.097ns  (required time - arrival time)
+Slack (MET) :             1.105ns  (required time - arrival time)
   Source:                 half_b_q0/CLK
                             (rising edge-triggered cell DSP48E1 clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
-  Destination:            half_b_q_reg/C[31]
+  Destination:            half_b_q_reg/C[41]
                             (rising edge-triggered cell DSP48E1 clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
   Path Group:             clk
   Path Type:              Setup (Max at Slow Process Corner)
   Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
-  Data Path Delay:        6.936ns  (logic 4.773ns (68.813%)  route 2.163ns (31.187%))
-  Logic Levels:           2  (CARRY4=1 LUT2=1)
+  Data Path Delay:        6.927ns  (logic 5.312ns (76.690%)  route 1.615ns (23.310%))
+  Logic Levels:           5  (CARRY4=5)
   Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
     Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
     Source Clock Delay      (SCD):    0.973ns
@@ -143,15 +101,25 @@ Slack (MET) :             1.097ns  (required time - arrival time)
                          net (fo=134, unset)          0.973     0.973    clk
     DSP48_X1Y16          DSP48E1                                      r  half_b_q0/CLK
   -------------------------------------------------------------------    -------------------
-    DSP48_X1Y16          DSP48E1 (Prop_dsp48e1_CLK_P[27])
-                                                      4.009     4.982 r  half_b_q0/P[27]
-                         net (fo=3, routed)           1.364     6.346    half_b_q0_n_78
-    SLICE_X31Y45         LUT2 (Prop_lut2_I1_O)        0.124     6.470 r  half_b_q_reg_i_10/O
-                         net (fo=1, routed)           0.000     6.470    half_b_q_reg_i_10_n_0
-    SLICE_X31Y45         CARRY4 (Prop_carry4_S[1]_O[3])
-                                                      0.640     7.110 r  half_b_q_reg_i_2/O[3]
-                         net (fo=19, routed)          0.799     7.909    C[29]
-    DSP48_X1Y17          DSP48E1                                      r  half_b_q_reg/C[31]
+    DSP48_X1Y16          DSP48E1 (Prop_dsp48e1_CLK_P[10])
+                                                      4.009     4.982 r  half_b_q0/P[10]
+                         net (fo=1, routed)           0.807     5.789    half_b_q0_n_95
+    SLICE_X32Y41         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.637     6.426 r  half_b_q_reg_i_6/CO[3]
+                         net (fo=1, routed)           0.000     6.426    half_b_q_reg_i_6_n_0
+    SLICE_X32Y42         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     6.543 r  half_b_q_reg_i_5/CO[3]
+                         net (fo=1, routed)           0.000     6.543    half_b_q_reg_i_5_n_0
+    SLICE_X32Y43         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     6.660 r  half_b_q_reg_i_4/CO[3]
+                         net (fo=1, routed)           0.000     6.660    half_b_q_reg_i_4_n_0
+    SLICE_X32Y44         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     6.777 r  half_b_q_reg_i_3/CO[3]
+                         net (fo=1, routed)           0.000     6.777    half_b_q_reg_i_3_n_0
+    SLICE_X32Y45         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.315     7.092 r  half_b_q_reg_i_2/O[3]
+                         net (fo=19, routed)          0.808     7.900    C[29]
+    DSP48_X1Y17          DSP48E1                                      r  half_b_q_reg/C[41]
   -------------------------------------------------------------------    -------------------
 
                          (clock clk rise edge)       10.000    10.000 r  
@@ -160,24 +128,24 @@ Slack (MET) :             1.097ns  (required time - arrival time)
     DSP48_X1Y17          DSP48E1                                      r  half_b_q_reg/CLK
                          clock pessimism              0.000    10.924    
                          clock uncertainty           -0.035    10.889    
-    DSP48_X1Y17          DSP48E1 (Setup_dsp48e1_CLK_C[31])
-                                                     -1.883     9.006    half_b_q_reg
+    DSP48_X1Y17          DSP48E1 (Setup_dsp48e1_CLK_C[41])
+                                                     -1.884     9.005    half_b_q_reg
   -------------------------------------------------------------------
-                         required time                          9.006    
-                         arrival time                          -7.909    
+                         required time                          9.005    
+                         arrival time                          -7.900    
   -------------------------------------------------------------------
-                         slack                                  1.097    
+                         slack                                  1.105    
 
-Slack (MET) :             1.098ns  (required time - arrival time)
+Slack (MET) :             1.138ns  (required time - arrival time)
   Source:                 half_b_q0/CLK
                             (rising edge-triggered cell DSP48E1 clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
-  Destination:            half_b_q_reg/C[42]
+  Destination:            half_b_q_reg/C[29]
                             (rising edge-triggered cell DSP48E1 clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
   Path Group:             clk
   Path Type:              Setup (Max at Slow Process Corner)
   Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
-  Data Path Delay:        6.935ns  (logic 4.773ns (68.824%)  route 2.162ns (31.176%))
-  Logic Levels:           2  (CARRY4=1 LUT2=1)
+  Data Path Delay:        6.894ns  (logic 5.312ns (77.049%)  route 1.582ns (22.951%))
+  Logic Levels:           5  (CARRY4=5)
   Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
     Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
     Source Clock Delay      (SCD):    0.973ns
@@ -195,15 +163,25 @@ Slack (MET) :             1.098ns  (required time - arrival time)
                          net (fo=134, unset)          0.973     0.973    clk
     DSP48_X1Y16          DSP48E1                                      r  half_b_q0/CLK
   -------------------------------------------------------------------    -------------------
-    DSP48_X1Y16          DSP48E1 (Prop_dsp48e1_CLK_P[27])
-                                                      4.009     4.982 r  half_b_q0/P[27]
-                         net (fo=3, routed)           1.364     6.346    half_b_q0_n_78
-    SLICE_X31Y45         LUT2 (Prop_lut2_I1_O)        0.124     6.470 r  half_b_q_reg_i_10/O
-                         net (fo=1, routed)           0.000     6.470    half_b_q_reg_i_10_n_0
-    SLICE_X31Y45         CARRY4 (Prop_carry4_S[1]_O[3])
-                                                      0.640     7.110 r  half_b_q_reg_i_2/O[3]
-                         net (fo=19, routed)          0.798     7.908    C[29]
-    DSP48_X1Y17          DSP48E1                                      r  half_b_q_reg/C[42]
+    DSP48_X1Y16          DSP48E1 (Prop_dsp48e1_CLK_P[10])
+                                                      4.009     4.982 r  half_b_q0/P[10]
+                         net (fo=1, routed)           0.807     5.789    half_b_q0_n_95
+    SLICE_X32Y41         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.637     6.426 r  half_b_q_reg_i_6/CO[3]
+                         net (fo=1, routed)           0.000     6.426    half_b_q_reg_i_6_n_0
+    SLICE_X32Y42         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     6.543 r  half_b_q_reg_i_5/CO[3]
+                         net (fo=1, routed)           0.000     6.543    half_b_q_reg_i_5_n_0
+    SLICE_X32Y43         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     6.660 r  half_b_q_reg_i_4/CO[3]
+                         net (fo=1, routed)           0.000     6.660    half_b_q_reg_i_4_n_0
+    SLICE_X32Y44         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     6.777 r  half_b_q_reg_i_3/CO[3]
+                         net (fo=1, routed)           0.000     6.777    half_b_q_reg_i_3_n_0
+    SLICE_X32Y45         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.315     7.092 r  half_b_q_reg_i_2/O[3]
+                         net (fo=19, routed)          0.775     7.867    C[29]
+    DSP48_X1Y17          DSP48E1                                      r  half_b_q_reg/C[29]
   -------------------------------------------------------------------    -------------------
 
                          (clock clk rise edge)       10.000    10.000 r  
@@ -212,15 +190,15 @@ Slack (MET) :             1.098ns  (required time - arrival time)
     DSP48_X1Y17          DSP48E1                                      r  half_b_q_reg/CLK
                          clock pessimism              0.000    10.924    
                          clock uncertainty           -0.035    10.889    
-    DSP48_X1Y17          DSP48E1 (Setup_dsp48e1_CLK_C[42])
-                                                     -1.883     9.006    half_b_q_reg
+    DSP48_X1Y17          DSP48E1 (Setup_dsp48e1_CLK_C[29])
+                                                     -1.884     9.005    half_b_q_reg
   -------------------------------------------------------------------
-                         required time                          9.006    
-                         arrival time                          -7.908    
+                         required time                          9.005    
+                         arrival time                          -7.867    
   -------------------------------------------------------------------
-                         slack                                  1.098    
+                         slack                                  1.138    
 
-Slack (MET) :             1.109ns  (required time - arrival time)
+Slack (MET) :             1.143ns  (required time - arrival time)
   Source:                 half_b_q0/CLK
                             (rising edge-triggered cell DSP48E1 clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
   Destination:            half_b_q_reg/C[30]
@@ -228,8 +206,8 @@ Slack (MET) :             1.109ns  (required time - arrival time)
   Path Group:             clk
   Path Type:              Setup (Max at Slow Process Corner)
   Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
-  Data Path Delay:        6.924ns  (logic 4.773ns (68.935%)  route 2.151ns (31.065%))
-  Logic Levels:           2  (CARRY4=1 LUT2=1)
+  Data Path Delay:        6.889ns  (logic 5.312ns (77.105%)  route 1.577ns (22.895%))
+  Logic Levels:           5  (CARRY4=5)
   Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
     Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
     Source Clock Delay      (SCD):    0.973ns
@@ -247,14 +225,24 @@ Slack (MET) :             1.109ns  (required time - arrival time)
                          net (fo=134, unset)          0.973     0.973    clk
     DSP48_X1Y16          DSP48E1                                      r  half_b_q0/CLK
   -------------------------------------------------------------------    -------------------
-    DSP48_X1Y16          DSP48E1 (Prop_dsp48e1_CLK_P[27])
-                                                      4.009     4.982 r  half_b_q0/P[27]
-                         net (fo=3, routed)           1.364     6.346    half_b_q0_n_78
-    SLICE_X31Y45         LUT2 (Prop_lut2_I1_O)        0.124     6.470 r  half_b_q_reg_i_10/O
-                         net (fo=1, routed)           0.000     6.470    half_b_q_reg_i_10_n_0
-    SLICE_X31Y45         CARRY4 (Prop_carry4_S[1]_O[3])
-                                                      0.640     7.110 r  half_b_q_reg_i_2/O[3]
-                         net (fo=19, routed)          0.786     7.897    C[29]
+    DSP48_X1Y16          DSP48E1 (Prop_dsp48e1_CLK_P[10])
+                                                      4.009     4.982 r  half_b_q0/P[10]
+                         net (fo=1, routed)           0.807     5.789    half_b_q0_n_95
+    SLICE_X32Y41         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.637     6.426 r  half_b_q_reg_i_6/CO[3]
+                         net (fo=1, routed)           0.000     6.426    half_b_q_reg_i_6_n_0
+    SLICE_X32Y42         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     6.543 r  half_b_q_reg_i_5/CO[3]
+                         net (fo=1, routed)           0.000     6.543    half_b_q_reg_i_5_n_0
+    SLICE_X32Y43         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     6.660 r  half_b_q_reg_i_4/CO[3]
+                         net (fo=1, routed)           0.000     6.660    half_b_q_reg_i_4_n_0
+    SLICE_X32Y44         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     6.777 r  half_b_q_reg_i_3/CO[3]
+                         net (fo=1, routed)           0.000     6.777    half_b_q_reg_i_3_n_0
+    SLICE_X32Y45         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.315     7.092 r  half_b_q_reg_i_2/O[3]
+                         net (fo=19, routed)          0.770     7.862    C[29]
     DSP48_X1Y17          DSP48E1                                      r  half_b_q_reg/C[30]
   -------------------------------------------------------------------    -------------------
 
@@ -265,12 +253,74 @@ Slack (MET) :             1.109ns  (required time - arrival time)
                          clock pessimism              0.000    10.924    
                          clock uncertainty           -0.035    10.889    
     DSP48_X1Y17          DSP48E1 (Setup_dsp48e1_CLK_C[30])
-                                                     -1.883     9.006    half_b_q_reg
+                                                     -1.884     9.005    half_b_q_reg
   -------------------------------------------------------------------
-                         required time                          9.006    
-                         arrival time                          -7.897    
+                         required time                          9.005    
+                         arrival time                          -7.862    
   -------------------------------------------------------------------
-                         slack                                  1.109    
+                         slack                                  1.143    
+
+Slack (MET) :             1.153ns  (required time - arrival time)
+  Source:                 half_b_q0/CLK
+                            (rising edge-triggered cell DSP48E1 clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            half_b_q_reg/C[31]
+                            (rising edge-triggered cell DSP48E1 clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk rise@10.000ns - clk rise@0.000ns)
+  Data Path Delay:        6.879ns  (logic 5.312ns (77.217%)  route 1.567ns (22.783%))
+  Logic Levels:           5  (CARRY4=5)
+  Clock Path Skew:        -0.049ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.924ns = ( 10.924 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.973ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=134, unset)          0.973     0.973    clk
+    DSP48_X1Y16          DSP48E1                                      r  half_b_q0/CLK
+  -------------------------------------------------------------------    -------------------
+    DSP48_X1Y16          DSP48E1 (Prop_dsp48e1_CLK_P[10])
+                                                      4.009     4.982 r  half_b_q0/P[10]
+                         net (fo=1, routed)           0.807     5.789    half_b_q0_n_95
+    SLICE_X32Y41         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.637     6.426 r  half_b_q_reg_i_6/CO[3]
+                         net (fo=1, routed)           0.000     6.426    half_b_q_reg_i_6_n_0
+    SLICE_X32Y42         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     6.543 r  half_b_q_reg_i_5/CO[3]
+                         net (fo=1, routed)           0.000     6.543    half_b_q_reg_i_5_n_0
+    SLICE_X32Y43         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     6.660 r  half_b_q_reg_i_4/CO[3]
+                         net (fo=1, routed)           0.000     6.660    half_b_q_reg_i_4_n_0
+    SLICE_X32Y44         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     6.777 r  half_b_q_reg_i_3/CO[3]
+                         net (fo=1, routed)           0.000     6.777    half_b_q_reg_i_3_n_0
+    SLICE_X32Y45         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.315     7.092 r  half_b_q_reg_i_2/O[3]
+                         net (fo=19, routed)          0.760     7.852    C[29]
+    DSP48_X1Y17          DSP48E1                                      r  half_b_q_reg/C[31]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=134, unset)          0.924    10.924    clk
+    DSP48_X1Y17          DSP48E1                                      r  half_b_q_reg/CLK
+                         clock pessimism              0.000    10.924    
+                         clock uncertainty           -0.035    10.889    
+    DSP48_X1Y17          DSP48E1 (Setup_dsp48e1_CLK_C[31])
+                                                     -1.884     9.005    half_b_q_reg
+  -------------------------------------------------------------------
+                         required time                          9.005    
+                         arrival time                          -7.852    
+  -------------------------------------------------------------------
+                         slack                                  1.153    
 
 
 

@@ -28,7 +28,7 @@
 // checked at once; flipped earlier, the circuit would overwrite them unseen.
 //
 // mismatch before the first result after a reset: fir8 does not clear y_out, so
-// the flags are unknown (X) there in simulation (decision F7, open). They are
+// the flags were unknown (X) there in simulation. Since decision F7, fir8 clears y_out at reset, so they should be 0. They are
 // checked from the first result on; T3 reports the earlier ones as a note.
 
 module tb_fir8_tmr;

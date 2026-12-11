@@ -61,11 +61,12 @@ module fir8 (
     // ---- All the flip-flops -------------------------------------------------------
     always_ff @(posedge clk) begin
         if (rst) begin
-            // Reset: clear the stored samples and empty the pipeline.
+            // Reset: clear the stored samples and the result, and empty the pipeline.
             x1 <= '0;  x2 <= '0;  x3 <= '0;  x4 <= '0;
             x5 <= '0;  x6 <= '0;  x7 <= '0;
             valid_1   <= 1'b0;
             out_valid <= 1'b0;
+            y_out     <= '0;             // F7: every lane shows 0 until its first result
         end else begin
             // Stage 1: only when a new sample arrives.
             if (in_valid) begin
